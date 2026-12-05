@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-H0aYe+zCnN0ZJSJY8VjajR+PsIvwZVEeExGmxxJbUPM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-pICm3x88m4zGhXdllASlFPo99LDtt4LZRmgUwFNcP7c='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -799,7 +799,8 @@ lic:()=>{const LL=LIC[D.field]||[],st=stOf();return`<h2>${L('التراخيص و
 ${D.lics.map((l,i)=>`<div class="lrow"><b>${esc(l.name)}</b><select data-ls="${i}" aria-label="${L('الحالة','Status')}">${selO(st.map(s=>[s,s]),l.st)}</select></div>`).join('')}`},
 exp:()=>{const f=F(),iss=dateIssues();return`<h2>${L('خبرتك العملية','Work experience')}</h2><p class="hint">${L('اختر المهام ثم الصياغة، وأضف أرقاماً إن استطعت: الأرقام تجعل سيرتك أقوى ومختلفة عن غيرها.','Pick tasks, then the wording, and add numbers if you can. Numbers make your CV stronger and different from others.')}</p>
 <label class="chk" style="margin:6px 0 12px"><input type="checkbox" data-noexp="1" ${D.noexp?'checked':''}> ${L('ليس لدي خبرة عمل بعد (حديث التخرج أو أول وظيفة)','I have no work experience yet (fresh graduate or first job)','میرے پاس ابھی کام کا تجربہ نہیں ہے (نیا گریجویٹ یا پہلی نوکری)','मेरे पास अभी काम का अनुभव नहीं है (नया ग्रेजुएट या पहली नौकरी)')}</label>
-${D.noexp?`<p class="hint">${L('لا مشكلة. سنركّز سيرتك على تعليمك ومهاراتك ولغاتك، ولن يظهر قسم الخبرة.','No problem. Your CV will focus on your education, skills and languages, and the experience section will be left out.','کوئی بات نہیں۔ آپ کی سی وی تعلیم، مہارتوں اور زبانوں پر توجہ دے گی، اور تجربے کا حصہ نہیں ہوگا۔','कोई बात नहीं। आपकी सीवी शिक्षा, कौशल और भाषाओं पर केंद्रित होगी, और अनुभव वाला भाग नहीं होगा।')}</p>`:`${iss?`<div class="warn">${iss}</div>`:''}
+${seniorNoExp()?`<p class="err" role="alert">${esc(seniorMsg(D.title))}</p>`:''}
+${D.noexp?`${seniorNoExp()?'':`<p class="hint">${L('لا مشكلة. سنركّز سيرتك على تعليمك ومهاراتك ولغاتك، ولن يظهر قسم الخبرة.','No problem. Your CV will focus on your education, skills and languages, and the experience section will be left out.','کوئی بات نہیں۔ آپ کی سی وی تعلیم، مہارتوں اور زبانوں پر توجہ دے گی، اور تجربے کا حصہ نہیں ہوگا۔','कोई बात नहीं। आपकी सीवी शिक्षा, कौशल और भाषाओं पर केंद्रित होगी, और अनुभव वाला भाग नहीं होगा।')}</p>`}`:`${iss?`<div class="warn">${iss}</div>`:''}
 ${D.jobs.map((j,i)=>`<div class="job"><div class="jh"><span>${i?L('وظيفة سابقة ','Previous job ')+i:L('الوظيفة الحالية أو الأخيرة','Current or latest job')}</span>${i?`<button type="button" class="x" data-del="${i}">${L('حذف','Remove')}</button>`:''}</div>
 ${i?jinp(i,'title',L('المسمى الوظيفي','Job title'),'Accountant'):''}
 ${jinp(i,'comp',L('اسم الشركة','Company name'),'ABC Trading LLC')}
@@ -855,6 +856,9 @@ ${LIVE?liveBox():`<div class="cardbox"><div class="cbh"><b>${L('الدفع با�
 <p class="hint" style="margin:8px 0 0;text-align:center">${L('دفعة واحدة · لا اشتراك','One payment · No subscription')}</p></div>`}`
 };
 
+const SENIOR=/\b(Senior|Sr\.?|Lead|Leader|Principal|Chief|Head|Manager|Director|Supervisor|Superintendent|Foreman)\b|\bFinanc(e|ial) Controller\b/i;
+const seniorNoExp=()=>D.noexp&&SENIOR.test(D.title||'');
+const seniorMsg=t=>L(`المسمى «${t}» يحتاج خبرة سابقة، ولا يناسب سيرة بلا خبرة. ارجع إلى خطوة المسمى واختر مسمى مبتدئاً (مثل Accountant بدل Senior Accountant)، أو أدخل خبرتك.`,`"${t}" is a senior title that needs work experience. Go back to the title step and pick an entry-level title (e.g. Accountant instead of Senior Accountant), or add your experience.`,`عہدہ «${t}» کے لیے تجربہ درکار ہے، اس لیے یہ بغیر تجربے والی سی وی کے لیے مناسب نہیں۔ عہدے والے مرحلے پر واپس جا کر ابتدائی عہدہ چنیں (جیسے Senior Accountant کی جگہ Accountant)، یا اپنا تجربہ درج کریں۔`,`पद "${t}" के लिए अनुभव चाहिए, इसलिए यह बिना अनुभव वाले CV के लिए सही नहीं है। पद वाले चरण पर लौटकर शुरुआती पद चुनें (जैसे Senior Accountant की जगह Accountant), या अपना अनुभव जोड़ें।`);
 function need(){
  const k=D.sk,j=D.jobs[0];
  if(k==='field'&&!D.field)return L('اختر مجالك.','Pick your field.');
@@ -862,6 +866,8 @@ function need(){
  if(k==='title'&&!D.title.trim())return L('اختر مسماك الوظيفي أو اكتبه.','Pick or type your job title.');
  if(k==='title'&&D.titleO&&!/^[A-Za-z][A-Za-z0-9 &\/,.()'+-]{1,59}$/.test(D.title.trim()))return L('المسمى يحتوي رموزاً غير مسموحة. استخدم الحروف الإنجليزية فقط.','The title has symbols that are not allowed. Use English letters only.','عہدے میں غیر مجاز علامات ہیں۔ صرف انگریزی حروف استعمال کریں۔','पद में अनुमति-रहित चिह्न हैं। केवल अंग्रेज़ी अक्षर लिखें।');
  if(k==='me'){if(!D.name.trim()||!D.email.trim()||!D.pnum.trim())return L('الاسم والبريد والهاتف مطلوبة.','Name, email and phone are required.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(D.email.trim()))return L('تأكد من البريد الإلكتروني.','Check your email address.');{const dg=D.pnum.replace(/\D/g,''),c=D.pcode;for(const p of ['00'+c,c])if(dg.startsWith(p)&&dg.length-p.length>=7){D.pnum=dg.slice(p.length).replace(/^0+/,'');save();break}}const pd=(D.pnum.match(/\d/g)||[]).length;if(pd<6||pd>12)return L('تأكد من رقم الهاتف.','Check your phone number.');if(D.li.trim()&&!liOK(D.li))return L('رابط LinkedIn غير صحيح. مثال: linkedin.com/in/name','Invalid LinkedIn link. Example: linkedin.com/in/name')}
+ if(k==='title'&&seniorNoExp())return seniorMsg(D.title);
+ if(k==='exp'&&seniorNoExp())return L('غيّر المسمى أو أدخل خبرتك للمتابعة.','Change the title or add your experience to continue.','جاری رکھنے کے لیے عہدہ بدلیں یا اپنا تجربہ درج کریں۔','आगे बढ़ने के लिए पद बदलें या अपना अनुभव जोड़ें।');
  if(k==='exp'&&!D.noexp){if(!j.comp.trim()||!j.fm||!j.fy||(!j.cur&&(!j.tm||!j.ty)))return L('أكمل اسم الشركة وتاريخ البداية والنهاية للوظيفة الأخيرة.','Complete the company name and start and end dates of your latest job.');if(!j.tasks.length)return L('اختر مهمة واحدة على الأقل.','Pick at least one task.');if(D.jobs.some(x=>{const s=jStart(x),e=jEnd(x);return s!=null&&e!=null&&e<s}))return L('صحّح التواريخ: النهاية قبل البداية.','Fix the dates: an end date is before its start date.')}
  const latErr=L('اكتب بالأحرف الإنجليزية فقط، لأن السيرة بالإنجليزية.','Use English letters only, because the CV is in English.','صرف انگریزی حروف استعمال کریں، کیونکہ سی وی انگریزی میں ہے۔','केवल अंग्रेज़ी अक्षर इस्तेमाल करें, क्योंकि CV अंग्रेज़ी में है।');
  if(k==='exp'&&!D.noexp&&D.jobs.some(x=>!LAT(x.comp)||!LAT(x.title)||!LAT(x.city)))return latErr;
