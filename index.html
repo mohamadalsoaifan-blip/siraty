@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-erA5oZHCndhMoIim5+i2RJk9ytveqqqyHSBoxyIrknc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="سيرة ذاتية احترافية بالإنجليزية لسوق العمل في الإمارات والخليج. أجب بالعربية واختر من خيارات جاهزة، متوافقة مع أنظمة ATS، بـ20 درهماً.">
 <meta property="og:title" content="يلّافو: سيرتك بالإنجليزية كما يريدها أصحاب العمل في الخليج">
@@ -27,7 +29,7 @@
    PICTURE: a stack of real CV sheets in the hero; the live sheet in the builder
    COLOUR+TYPE: white, deep teal, coral accent; IBM Plex Sans Arabic, Inter on the CV
    LAYOUT: marketing page (hero, steps, templates, price, FAQ) + full-screen builder at #build */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1516);--bg2:light-dark(#f2f6f6,#121d1f);--card:light-dark(#fff,#162325);--ink:light-dark(#102023,#e8eff0);--mut:light-dark(#566a6d,#9fb2b4);--line:light-dark(#dbe4e5,#27393b);--teal:#0b5d63;--teal2:light-dark(#0b5d63,#55b8bf);--deep:#073f44;--soft:light-dark(#e3f0f0,#1b3033);--acc:#e8573a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1516);--bg2:light-dark(#f2f6f6,#121d1f);--card:light-dark(#fff,#162325);--ink:light-dark(#102023,#e8eff0);--mut:light-dark(#566a6d,#9fb2b4);--line:light-dark(#dbe4e5,#27393b);--teal:#0b5d63;--teal2:light-dark(#0b5d63,#55b8bf);--deep:#073f44;--soft:light-dark(#e3f0f0,#1b3033);--acc:light-dark(#c4452a,#ee6548);--accbtn:#c4452a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -42,11 +44,13 @@ html[lang=hi] body{font-family:"Noto Sans Devanagari","IBM Plex Sans Arabic",san
 .langsel option{color:#102023;background:#fff}
 .in{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none}
-.pri{background:var(--acc);color:#fff}.sec{background:var(--soft);color:var(--ink)}.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.pri{background:var(--accbtn);color:#fff}.sec{background:var(--soft);color:var(--ink)}.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 h2.sh{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
 .lead{color:var(--mut);margin:0 0 28px;max-width:60ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>@media print{.paper,#preview,.pv{display:none!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Yallavo", "alternateName": "يلّافو", "url": "https://yallavo.com/", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": ["ar", "en", "ur", "hi"], "description": "ATS-friendly English CV builder for job seekers in the Gulf. Answer simple questions and download a ready PDF.", "offers": {"@type": "Offer", "price": "5.45", "priceCurrency": "USD"}}</script>
 </head>
 <body>
 
@@ -660,7 +664,7 @@ const pdfName=ph=>`${D.name}_${D.title}_CV${ph?'_photo':''}`.replace(/[^A-Za-z0-
 async function downloadCV(ph){
  const msg=$('dlmsg');const say=t=>{if(msg)msg.textContent=t};
  if(!D.paid)return;
- if(LIVE){say(L('جاري تجهيز الملف…','Preparing your file…'));try{try{await api('update',{order_id:D.order,model:cvModel()})}catch(u){if(u&&u.status===410){say(L('انتهت مدة التعديل (7 أيام). يُحمَّل آخر نسخة محفوظة.','The 7-day edit period has ended. Downloading the last saved version.'))}}const r=await api('pdf',{order_id:D.order,photo:!!ph});const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.headers.get('x-filename')||'Yallavo_CV.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}catch(x){if(x&&x.status===402){D.paid=false;save();say(L('لم يتم تأكيد الدفع لهذا الطلب.','Payment for this order is not confirmed.'));setTimeout(all,1500)}else say(L('تعذّر التحميل. تأكد من الاتصال وحاول مرة أخرى.','Download failed. Check your connection and try again.'))}return}
+ if(LIVE){say(L('جاري تجهيز الملف…','Preparing your file…'));try{try{await api('update',{order_id:D.order,model:cvModel()})}catch(u){const us=u&&u.status;if(us===410){say(L('انتهت مدة التعديل (7 أيام). يُحمَّل آخر نسخة محفوظة.','The 7-day edit period has ended. Downloading the last saved version.'))}else if(us===403){say(L('لا يمكن تغيير الاسم بعد الدفع. يُحمَّل آخر نسخة محفوظة.','The name cannot be changed after payment. Downloading the last saved version.'))}else if(us===400){say(L('بعض التعديلات غير صالحة ولم تُحفظ. يُحمَّل آخر نسخة محفوظة.','Some edits are not valid and were not saved. Downloading the last saved version.'))}else if(us===429){say(L('طلبات كثيرة. انتظر دقيقة ثم حاول.','Too many requests. Wait a minute and try again.'));return}}const r=await api('pdf',{order_id:D.order,photo:!!ph});const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.headers.get('x-filename')||'Yallavo_CV.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}catch(x){if(x&&x.status===402){D.paid=false;save();say(L('لم يتم تأكيد الدفع لهذا الطلب.','Payment for this order is not confirmed.'));setTimeout(all,1500)}else say(L('تعذّر التحميل. تأكد من الاتصال وحاول مرة أخرى.','Download failed. Check your connection and try again.'))}return}
  const buf=buildPDF(ph);if(!buf){say(L('تعذّر تجهيز الملف. أعد المحاولة.','Could not prepare the file. Please try again.'));return}
  if(!DL){say(L('التحميل غير متاح في هذه المعاينة. افتح الموقع في المتصفح أو على الكمبيوتر.','Downloading is not available in this view. Open the site in a browser or on a computer.'));return}
  try{await DL.save({filename:pdfName(ph),data:new Blob([buf],{type:'application/pdf'})});say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}
@@ -670,7 +674,7 @@ const LIVE=true,API='https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api';
 async function api(p,body){const r=await fetch(API+'/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}return r}
 async function payLive(){const m=$('paymsg'),b=$('paylive');const say=t=>{if(m)m.textContent=t};if(b)b.disabled=true;say(L('جاري تجهيز صفحة الدفع الآمنة…','Preparing secure checkout…'));
  try{const r=await (await api('checkout',{model:cvModel(),email:D.email})).json();if(!r.url)throw 0;D.order=r.order_id;save();location.href=r.url}
- catch(e){say(L('تعذّر فتح صفحة الدفع. حاول بعد قليل.','Could not open checkout. Please try again shortly.'));if(b)b.disabled=false}}
+ catch(e){const st=e&&e.status;say(st===429?L('طلبات كثيرة خلال وقت قصير. انتظر 10 دقائق ثم حاول.','Too many attempts. Please wait 10 minutes and try again.'):st===400?L('بعض بيانات السيرة غير صالحة. راجع الاسم والمسمى الوظيفي (بالإنجليزية).','Some CV details are not valid. Check your name and job title (in English).'):st===503?L('الدفع غير متاح مؤقتاً. حاول لاحقاً.','Payment is temporarily unavailable. Please try later.'):L('تعذّر فتح صفحة الدفع. تحقق من الإنترنت وحاول مجدداً.','Could not open checkout. Check your connection and try again.'));if(b)b.disabled=false}}
 let polls=0;
 async function checkOrder(manual){if(!D.order||D.paid)return;const m=$('paymsg');if(manual&&m)m.textContent=L('جاري التحقق…','Checking…');
  try{const r=await (await api('order',{order_id:D.order})).json();if(r.status==='paid'){D.paid=true;D.sk='pay';all();return}if(manual&&m)m.textContent=L('لم يصلنا تأكيد الدفع بعد. إذا دفعت، انتظر دقيقة ثم اضغط تحقق.','Payment not confirmed yet. If you paid, wait a minute and tap Check.')}catch(e){}
@@ -730,7 +734,7 @@ edu:()=>{needUnis();const c=D.ucountry,list=window.UNIS?(window.UNIS[c]||[]):nul
  :big?`<label class="f" for="i_uni">${L('الجامعة أو المعهد','University or institute')} <span class="hint">${L('اكتب أول حروف اسم جامعتك واختر من القائمة','type the first letters and pick from the list')}</span></label><input type="text" id="i_uni" data-k="uni" class="en" maxlength="80" list="unilist" value="${esc(D.uni)}" autocomplete="off"><datalist id="unilist">${list.map(u=>`<option value="${esc(u)}">`).join('')}</datalist>`
  :`<label class="f" for="i_unisel">${L('الجامعة أو المعهد','University or institute')}</label><select id="i_unisel" data-pk="uni"><option value="">${L('اختر جامعتك','Choose your university')}</option>${list.map(u=>`<option${!D.uniO&&D.uni===u?' selected':''}>${esc(u)}</option>`).join('')}<option value="__o"${D.uniO?' selected':''}>${L('جامعة أو معهد غير موجود في القائمة…','Not in the list…')}</option></select>${D.uniO?`<input type="text" id="i_uni" data-k="uni" class="en" maxlength="80" value="${esc(D.uni)}" placeholder="${L('اكتب اسم الجامعة بالإنجليزية','Type the name in English')}" style="margin-top:6px" aria-label="${L('اسم الجامعة','University name')}">`:''}`;
  return`<h2>${L('تعليمك','Education')}</h2>
-<label class="f" for="i_ucsel">${L('بلد المؤهل','Country of your qualification')}</label><select id="i_ucsel" data-pk="ucountry"><option value="">${L('اختر البلد','Choose the country')}</option>${COUNTRIES.map(x=>`<option value="${esc(x)}"${c===x?' selected':''}>${esc(x==='Other'?L('أخرى','Other'):x)}</option>`).join('')}</select>
+<label class="f" for="i_ucsel">${L('بلد المؤهل','Country of your qualification','آپ کی تعلیمی سند کا ملک','आपकी योग्यता का देश')}</label><select id="i_ucsel" data-pk="ucountry"><option value="">${L('اختر البلد','Choose the country','ملک منتخب کریں','देश चुनें')}</option>${COUNTRIES.map(x=>`<option value="${esc(x)}"${c===x?' selected':''}>${esc(x==='Other'?L('أخرى','Other'):x)}</option>`).join('')}</select>
 ${uniBox}
 ${c?sel('deg',L('الدرجة العلمية','Degree'),DEG):''}
 ${c&&D.deg?`<label class="f" for="i_majsel">${L('التخصص','Major')}</label><select id="i_majsel" data-pk="major"><option value="">${L('اختر تخصصك','Choose your major')}</option>${MAJORS.map(m=>`<option${!D.majorO&&D.major===m?' selected':''}>${esc(m)}</option>`).join('')}<option value="__o"${D.majorO?' selected':''}>${L('تخصص آخر…','Another major…')}</option></select>${D.majorO?`<input type="text" id="i_major" data-k="major" class="en" maxlength="60" value="${esc(D.major)}" placeholder="${L('اكتب التخصص بالإنجليزية','Type your major in English')}" style="margin-top:6px" aria-label="${L('التخصص','Major')}">`:''}`:''}
@@ -896,7 +900,7 @@ const io=new IntersectionObserver(es=>{es.forEach(x=>{pvis=x.isIntersecting&&x.i
 fab.onclick=()=>{(pvis?wiz:$('pw')).scrollIntoView({behavior:'smooth',block:'start'})};
 const modal=$('modal');
 $('mclose').onclick=()=>modal.classList.remove('open');
-$('mpay').onclick=()=>{D.paid=true;modal.classList.remove('open');all()};
+$('mpay').onclick=()=>{if(LIVE)return;D.paid=true;modal.classList.remove('open');all()};
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');$('info').classList.remove('open')}});
 $('info').addEventListener('click',e=>{if(e.target===$('info'))$('info').classList.remove('open')});
@@ -910,7 +914,7 @@ function applyLang(){const h=document.documentElement;h.lang=UI;h.dir=RTL()?'rtl
 applyLang();
 function route(){const b=location.hash==='#build';$('builder').hidden=!b;$('landing').hidden=b;if(b){all();window.scrollTo(0,0)}else scaleSamples()}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#landing a[href="#build"]');if(a)D.sk='field'},true);
-if(LIVE){try{const q=new URLSearchParams(location.search).get('order');if(q&&/^[0-9a-f-]{36}$/.test(q)){D.order=q;D.sk='pay';save();history.replaceState(null,'',location.pathname+'#build')}}catch(e){}if(D.order&&!D.paid)setTimeout(checkOrder,500)}
+if(LIVE){try{const q=new URLSearchParams(location.search).get('order');if(q&&/^[0-9a-f-]{36}$/.test(q)&&!(D.paid&&D.order&&D.order!==q)){if(D.order!==q)D.paid=false;D.order=q;D.sk='pay';save();history.replaceState(null,'',location.pathname+'#build')}}catch(e){}if(D.order&&!D.paid)setTimeout(checkOrder,500)}
 window.addEventListener('hashchange',route);route();
 }
 </script>
