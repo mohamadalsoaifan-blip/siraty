@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-erA5oZHCndhMoIim5+i2RJk9ytveqqqyHSBoxyIrknc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-eEv2wfYczQQLSUARWA7xgW8W7SGl9gsTcLB7r38ldBA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,8 +21,126 @@
 <meta name="theme-color" content="#073f44">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23073f44'/%3E%3Crect x='18' y='14' width='28' height='36' rx='3' fill='%23fff'/%3E%3Crect x='23' y='21' width='18' height='3' fill='%230b5d63'/%3E%3Crect x='23' y='28' width='18' height='2' fill='%23c9d6d7'/%3E%3Crect x='23' y='33' width='14' height='2' fill='%23c9d6d7'/%3E%3Ccircle cx='46' cy='46' r='8' fill='%23e8573a'/%3E%3C/svg%3E">
 <title>يلّافو — منشئ السيرة الذاتية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/noto-sans-devanagari-devanagari-400-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/noto-sans-devanagari-devanagari-600-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/noto-sans-devanagari-devanagari-700-normal.woff2) format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/inter-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/inter-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/inter-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(fonts/source-serif-4-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}</style>
 <style>
 /* VOICE: calm, trustworthy career service for Gulf job seekers
    IDEA: the A4 sheet is the product — it sits at the centre of every screen
@@ -207,7 +325,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:12p
 <details><summary><span class="i-ar">هل يمكنني التعديل بعد الدفع؟</span><span class="i-en">Can I edit after paying?</span><span class="i-ur">کیا ادائیگی کے بعد ترمیم کر سکتا ہوں؟</span><span class="i-hi">क्या भुगतान के बाद बदलाव कर सकता हूं?</span></summary><p><span class="i-ar">نعم، يمكنك التعديل وإعادة التحميل مجاناً لمدة 7 أيام.</span><span class="i-en">Yes, you can edit and download again for free for 7 days.</span><span class="i-ur">جی ہاں، 7 دن تک مفت ترمیم اور دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔</span><span class="i-hi">हां, 7 दिन तक मुफ्त में बदलाव और दोबारा डाउनलोड कर सकते हैं।</span></p></details>
 <details><summary><span class="i-ar">هل بياناتي آمنة؟</span><span class="i-en">Is my data safe?</span><span class="i-ur">کیا میرا ڈیٹا محفوظ ہے؟</span><span class="i-hi">क्या मेरा डेटा सुरक्षित है?</span></summary><p><span class="i-ar">نستخدم بياناتك لإنشاء سيرتك فقط، ولا نبيعها ولا نشاركها مع أي جهة.</span><span class="i-en">We use your data only to create your CV. We never sell or share it.</span><span class="i-ur">ہم آپ کا ڈیٹا صرف سی وی بنانے کے لیے استعمال کرتے ہیں۔ ہم اسے کبھی فروخت یا شیئر نہیں کرتے۔</span><span class="i-hi">हम आपका डेटा सिर्फ CV बनाने के लिए इस्तेमाल करते हैं। हम इसे कभी बेचते या साझा नहीं करते।</span></p></details>
 </div></section>
-<footer><div class="in"><span><span class="i-ar">© 2026 يلّافو</span><span class="i-en">© 2026 Yallavo</span><span class="i-ur">© 2026 Yallavo</span><span class="i-hi">© 2026 Yallavo</span></span><nav class="flinks"><button type="button" data-info="privacy"><span class="i-ar">سياسة الخصوصية</span><span class="i-en">Privacy</span><span class="i-ur">رازداری</span><span class="i-hi">गोपनीयता</span></button><button type="button" data-info="terms"><span class="i-ar">الشروط</span><span class="i-en">Terms</span><span class="i-ur">شرائط</span><span class="i-hi">शर्तें</span></button><button type="button" data-info="refund"><span class="i-ar">الاسترداد</span><span class="i-en">Refunds</span><span class="i-ur">رقم کی واپسی</span><span class="i-hi">रिफंड</span></button><span id="wa"></span></nav></div></footer>
+<footer><div class="in"><span><span class="i-ar">© 2026 يلّافو</span><span class="i-en">© 2026 Yallavo</span><span class="i-ur">© 2026 Yallavo</span><span class="i-hi">© 2026 Yallavo</span></span><nav class="flinks"><button type="button" data-info="privacy"><span class="i-ar">سياسة الخصوصية</span><span class="i-en">Privacy</span><span class="i-ur">رازداری</span><span class="i-hi">गोपनीयता</span></button><button type="button" data-info="terms"><span class="i-ar">الشروط</span><span class="i-en">Terms</span><span class="i-ur">شرائط</span><span class="i-hi">शर्तें</span></button><button type="button" data-info="refund"><span class="i-ar">الاسترداد</span><span class="i-en">Refunds</span><span class="i-ur">رقم کی واپسی</span><span class="i-hi">रिफंड</span></button><span id="wa"></span><a href="/ats-cv-guide/">ATS</a><a href="/accountant-cv-uae/"><span class="i-ar">سيرة محاسب</span><span class="i-en">Accountant CV</span><span class="i-ur">Accountant CV</span><span class="i-hi">Accountant CV</span></a><a href="/gulf-cv-format/"><span class="i-ar">شكل السيرة في الخليج</span><span class="i-en">Gulf CV format</span><span class="i-ur">Gulf CV format</span><span class="i-hi">Gulf CV format</span></a><a href="mailto:support@yallavo.com" dir="ltr">support@yallavo.com</a></nav></div></footer>
 </div>
 
 <!-- ================= BUILDER ================= -->
@@ -497,9 +615,9 @@ Object.assign(VAR,{
 
 const WA=''; /* ضع رقم الواتساب هنا بصيغة دولية بدون + مثل 971501234567 */
 const INFO={
-privacy:[['سياسة الخصوصية','Privacy policy'],[`<p><b>ما نجمعه:</b> الاسم وبيانات التواصل والجنسية ونوع الإقامة وتاريخك المهني والتعليمي، والصورة إن أضفتها.</p><p><b>لماذا:</b> لإنشاء سيرتك الذاتية فقط. لا نبيع بياناتك ولا نستخدمها للإعلانات.</p><p><b>أين تُحفظ:</b> أثناء التعبئة تبقى إجاباتك على جهازك فقط. عند الضغط على "ادفع" تُرسل بيانات سيرتك إلى خادمنا الآمن (Supabase) حتى ننشئ ملف الـ PDF بعد تأكيد الدفع. نحتفظ بها 7 أيام لتتمكن من التعديل وإعادة التحميل، ثم نحذفها.</p><p><b>الدفع:</b> يتم عبر Creem، وهو مزوّد دفع عالمي يعمل بصفة البائع المسجّل (Merchant of Record). تُدخل بيانات بطاقتك في صفحة Creem مباشرة، ولا تصلنا ولا نحفظها. نرسل إلى Creem بريدك الإلكتروني فقط لإرسال الإيصال.</p><p><b>خدمات خارجية:</b> نستخدم خطوط Google لعرض الصفحة، وقد يصل إليها عنوان IP الخاص بجهازك.</p><p><b>حقوقك:</b> امسح بياناتك من جهازك في أي وقت بزر "امسح بياناتي". ولحذف بياناتك من خادمنا قبل 7 أيام، تواصل معنا.</p>`,`<p><b>What we collect:</b> your name, contact details, nationality, visa status, work and education history, and your photo if you add one.</p><p><b>Why:</b> only to create your CV. We never sell your data or use it for ads.</p><p><b>Where it is kept:</b> while you fill in the form, your answers stay on your device only. When you press "Pay", your CV details are sent to our secure server (Supabase) so we can create your PDF after the payment is confirmed. We keep them for 7 days so you can edit and download again, then delete them.</p><p><b>Payment:</b> handled by Creem, a global payment provider acting as Merchant of Record. You enter your card details on Creem's page directly; they never reach us and we never store them. We share only your email with Creem so it can send your receipt.</p><p><b>Third-party services:</b> we use Google Fonts to display the page, which may receive your device's IP address.</p><p><b>Your rights:</b> clear your data from your device any time with "Clear my data". To delete your data from our server before 7 days, contact us.</p>`]],
-terms:[['الشروط','Terms of use'],[`<p>يلّافو خدمة رقمية تنشئ سيرة ذاتية بالإنجليزية من إجاباتك واختياراتك. أنت مسؤول عن صحة المعلومات التي تدخلها.</p><p><b>السعر:</b> 20 درهماً، دفعة واحدة لكل سيرة، بلا اشتراك. يُحصَّل المبلغ بالدولار الأمريكي (5.45 دولار) عبر Creem، وقد يختلف المبلغ النهائي قليلاً حسب سعر صرف بنكك.</p><p><b>بعد الدفع:</b> يمكنك التعديل وإعادة التحميل مجاناً لمدة 7 أيام. الاسم لا يتغير بعد الدفع، لأن كل دفعة تخص سيرة شخص واحد.</p><p><b>لا ضمان للتوظيف:</b> القوالب مصممة لتُقرأ بشكل صحيح في أنظمة ATS، لكن هذه الأنظمة تختلف من شركة لأخرى، ولا نضمن الحصول على وظيفة أو مقابلة.</p><p><b>الاستخدام:</b> لا تُدخل معلومات كاذبة أو تخص شخصاً آخر دون إذنه.</p>`,`<p>Yallavo is a digital service that creates an English CV from your answers and choices. You are responsible for the accuracy of what you enter.</p><p><b>Price:</b> AED 20, one payment per CV, with no subscription. It is charged in US dollars (USD 5.45) through Creem, so the final amount may differ slightly with your bank's exchange rate.</p><p><b>After payment:</b> you can edit and download again for free for 7 days. The name cannot be changed after payment, because each payment covers one person's CV.</p><p><b>No job guarantee:</b> templates are designed to be read correctly by ATS, but these systems differ between companies, and we do not guarantee a job or an interview.</p><p><b>Use:</b> do not enter false information, or information about someone else without their permission.</p>`]],
-refund:[['سياسة الاسترداد','Refund policy'],[`<p>لأن السيرة منتج رقمي يُسلَّم فوراً، <b>لا يُسترد المبلغ بعد التحميل الناجح</b>. يمكنك بدلاً من ذلك التعديل وإعادة التحميل مجاناً لمدة 7 أيام.</p><p>نعيد المبلغ كاملاً في حالتين فقط: إذا فشل إنشاء الملف أو تحميله لسبب تقني، أو إذا خُصم المبلغ مرتين.</p><p>يتم الاسترداد عبر Creem إلى البطاقة نفسها، وتختلف مدة ظهوره حسب البنك.</p>`,`<p>Because your CV is a digital product delivered instantly, <b>payments are not refundable after a successful download</b>. Instead, you can edit and download again for free for 7 days.</p><p>We refund in full in two cases only: if the file fails to generate or download for a technical reason, or if you were charged twice.</p><p>Refunds are made through Creem to the same card; how long they take to appear depends on your bank.</p>`]]
+privacy:[["سياسة الخصوصية","Privacy policy","رازداری کی پالیسی","गोपनीयता नीति"],["<p><b>ما نجمعه:</b> الاسم وبيانات التواصل والجنسية ونوع الإقامة وتاريخك المهني والتعليمي، والصورة إن أضفتها.</p><p><b>لماذا:</b> لإنشاء سيرتك الذاتية فقط. لا نبيع بياناتك ولا نستخدمها للإعلانات.</p><p><b>أين تُحفظ:</b> أثناء التعبئة تبقى إجاباتك على جهازك فقط. عند الضغط على \"ادفع\" تُرسل بيانات سيرتك إلى خادمنا الآمن (Supabase) حتى ننشئ ملف الـ PDF بعد تأكيد الدفع. نحتفظ بها 7 أيام من الدفع لتتمكن من التعديل وإعادة التحميل، ثم نحذفها. الطلبات التي لم تُدفع نحذفها خلال يومين.</p><p><b>الدفع:</b> يتم عبر Creem، وهو مزوّد دفع عالمي يعمل بصفة البائع المسجّل (Merchant of Record). تُدخل بيانات بطاقتك في صفحة Creem مباشرة، ولا تصلنا ولا نحفظها. نرسل إلى Creem بريدك الإلكتروني فقط لإرسال الإيصال.</p><p><b>خدمات خارجية:</b> الخطوط مستضافة على موقعنا، ولا نستخدم أدوات تتبع أو إعلانات.</p><p><b>حقوقك:</b> امسح بياناتك من جهازك في أي وقت بزر \"امسح بياناتي\". ولحذف بياناتك من خادمنا قبل ذلك، راسلنا على <span dir=\"ltr\">support@yallavo.com</span>.</p>", "<p><b>What we collect:</b> your name, contact details, nationality, visa status, work and education history, and your photo if you add one.</p><p><b>Why:</b> only to create your CV. We never sell your data or use it for ads.</p><p><b>Where it is kept:</b> while you fill in the form, your answers stay on your device only. When you press \"Pay\", your CV details are sent to our secure server (Supabase) so we can create your PDF after the payment is confirmed. We keep them for 7 days after payment so you can edit and download again, then delete them. Unpaid orders are deleted within 2 days.</p><p><b>Payment:</b> handled by Creem, a global payment provider acting as Merchant of Record. You enter your card details on Creem's page directly; they never reach us and we never store them. We share only your email with Creem so it can send your receipt.</p><p><b>Third-party services:</b> our fonts are hosted on our own site, and we use no tracking or ad tools.</p><p><b>Your rights:</b> clear your data from your device any time with \"Clear my data\". To delete your data from our server sooner, email <span dir=\"ltr\">support@yallavo.com</span>.</p>", "<p><b>ہم کیا جمع کرتے ہیں:</b> آپ کا نام، رابطے کی تفصیلات، قومیت، ویزا کی حیثیت، کام اور تعلیم کی تاریخ، اور اگر آپ شامل کریں تو آپ کی تصویر۔</p><p><b>کیوں:</b> صرف آپ کی سی وی بنانے کے لیے۔ ہم آپ کا ڈیٹا نہ بیچتے ہیں اور نہ اشتہارات کے لیے استعمال کرتے ہیں۔</p><p><b>کہاں رکھا جاتا ہے:</b> فارم بھرتے وقت آپ کے جوابات صرف آپ کے آلے پر رہتے ہیں۔ \"ادائیگی\" دبانے پر آپ کی سی وی کی تفصیلات ہمارے محفوظ سرور (Supabase) پر بھیجی جاتی ہیں تاکہ ادائیگی کی تصدیق کے بعد PDF بنائی جا سکے۔ ہم انہیں ادائیگی کے بعد 7 دن رکھتے ہیں تاکہ آپ ترمیم کر کے دوبارہ ڈاؤن لوڈ کر سکیں، پھر حذف کر دیتے ہیں۔ جن آرڈرز کی ادائیگی نہ ہو، وہ 2 دن کے اندر حذف ہو جاتے ہیں۔</p><p><b>ادائیگی:</b> Creem کے ذریعے ہوتی ہے، جو ایک عالمی ادائیگی فراہم کنندہ ہے اور Merchant of Record کے طور پر کام کرتا ہے۔ آپ کارڈ کی تفصیلات براہِ راست Creem کے صفحے پر درج کرتے ہیں؛ وہ ہم تک نہیں پہنچتیں اور نہ ہم انہیں محفوظ کرتے ہیں۔ ہم Creem کو صرف آپ کی ای میل دیتے ہیں تاکہ رسید بھیجی جا سکے۔</p><p><b>بیرونی خدمات:</b> ہمارے فونٹس ہماری اپنی سائٹ پر ہیں، اور ہم کوئی ٹریکنگ یا اشتہاری ٹول استعمال نہیں کرتے۔</p><p><b>آپ کے حقوق:</b> \"میرا ڈیٹا مٹائیں\" بٹن سے کسی بھی وقت اپنے آلے سے ڈیٹا مٹا دیں۔ ہمارے سرور سے جلد حذف کروانے کے لیے <span dir=\"ltr\">support@yallavo.com</span> پر ای میل کریں۔</p>", "<p><b>हम क्या एकत्र करते हैं:</b> आपका नाम, संपर्क विवरण, राष्ट्रीयता, वीज़ा स्थिति, काम और शिक्षा का इतिहास, और अगर आप जोड़ें तो आपकी फ़ोटो।</p><p><b>क्यों:</b> केवल आपका CV बनाने के लिए। हम आपका डेटा न बेचते हैं, न विज्ञापनों के लिए इस्तेमाल करते हैं।</p><p><b>कहाँ रखा जाता है:</b> फ़ॉर्म भरते समय आपके जवाब केवल आपके डिवाइस पर रहते हैं। \"भुगतान करें\" दबाने पर आपके CV का विवरण हमारे सुरक्षित सर्वर (Supabase) पर भेजा जाता है ताकि भुगतान की पुष्टि के बाद PDF बनाई जा सके। हम इसे भुगतान के बाद 7 दिन रखते हैं ताकि आप बदलाव करके फिर से डाउनलोड कर सकें, फिर हटा देते हैं। जिन ऑर्डर का भुगतान नहीं हुआ, वे 2 दिन के भीतर हटा दिए जाते हैं।</p><p><b>भुगतान:</b> Creem के ज़रिए होता है, जो एक वैश्विक भुगतान प्रदाता है और Merchant of Record के रूप में काम करता है। आप कार्ड विवरण सीधे Creem के पेज पर डालते हैं; वह हम तक नहीं पहुँचता और हम उसे सेव नहीं करते। हम Creem को केवल आपका ईमेल देते हैं ताकि रसीद भेजी जा सके।</p><p><b>बाहरी सेवाएँ:</b> हमारे फ़ॉन्ट हमारी अपनी साइट पर हैं, और हम कोई ट्रैकिंग या विज्ञापन टूल इस्तेमाल नहीं करते।</p><p><b>आपके अधिकार:</b> \"मेरा डेटा मिटाएँ\" बटन से कभी भी अपने डिवाइस से डेटा मिटाएँ। हमारे सर्वर से जल्दी हटवाने के लिए <span dir=\"ltr\">support@yallavo.com</span> पर ईमेल करें।</p>"]],
+terms:[["الشروط","Terms of use","شرائطِ استعمال","उपयोग की शर्तें"],["<p>يلّافو خدمة رقمية تنشئ سيرة ذاتية بالإنجليزية من إجاباتك واختياراتك. أنت مسؤول عن صحة المعلومات التي تدخلها.</p><p><b>السعر:</b> 20 درهماً، دفعة واحدة لكل سيرة، بلا اشتراك. يُحصَّل المبلغ بالدولار الأمريكي (5.45 دولار) عبر Creem، وقد يختلف المبلغ النهائي قليلاً حسب سعر صرف بنكك.</p><p><b>بعد الدفع:</b> يمكنك التعديل وإعادة التحميل مجاناً لمدة 7 أيام. الاسم لا يتغير بعد الدفع، لأن كل دفعة تخص سيرة شخص واحد.</p><p><b>لا ضمان للتوظيف:</b> القوالب مصممة لتُقرأ بشكل صحيح في أنظمة ATS، لكن هذه الأنظمة تختلف من شركة لأخرى، ولا نضمن الحصول على وظيفة أو مقابلة.</p><p><b>الاستخدام:</b> لا تُدخل معلومات كاذبة أو تخص شخصاً آخر دون إذنه.</p><p><b>التواصل:</b> <span dir=\"ltr\">support@yallavo.com</span></p>", "<p>Yallavo is a digital service that creates an English CV from your answers and choices. You are responsible for the accuracy of what you enter.</p><p><b>Price:</b> AED 20, one payment per CV, with no subscription. It is charged in US dollars (USD 5.45) through Creem, so the final amount may differ slightly with your bank's exchange rate.</p><p><b>After payment:</b> you can edit and download again for free for 7 days. The name cannot be changed after payment, because each payment covers one person's CV.</p><p><b>No job guarantee:</b> templates are designed to be read correctly by ATS, but these systems differ between companies, and we do not guarantee a job or an interview.</p><p><b>Use:</b> do not enter false information, or information about someone else without their permission.</p><p><b>Contact:</b> <span dir=\"ltr\">support@yallavo.com</span></p>", "<p>Yallavo ایک ڈیجیٹل سروس ہے جو آپ کے جوابات اور انتخاب سے انگریزی سی وی بناتی ہے۔ آپ جو معلومات درج کرتے ہیں اس کی درستگی کے آپ ذمہ دار ہیں۔</p><p><b>قیمت:</b> 20 درہم، ہر سی وی کے لیے ایک ادائیگی، کوئی سبسکرپشن نہیں۔ رقم امریکی ڈالر (5.45 ڈالر) میں Creem کے ذریعے وصول کی جاتی ہے، اس لیے آپ کے بینک کے شرحِ تبادلہ کے مطابق آخری رقم تھوڑی مختلف ہو سکتی ہے۔</p><p><b>ادائیگی کے بعد:</b> آپ 7 دن تک مفت ترمیم اور دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔ ادائیگی کے بعد نام تبدیل نہیں ہوتا، کیونکہ ہر ادائیگی ایک شخص کی سی وی کے لیے ہے۔</p><p><b>نوکری کی کوئی ضمانت نہیں:</b> ٹیمپلیٹس ATS سسٹمز میں درست پڑھے جانے کے لیے بنائے گئے ہیں، لیکن یہ سسٹمز ہر کمپنی میں مختلف ہوتے ہیں، اور ہم نوکری یا انٹرویو کی ضمانت نہیں دیتے۔</p><p><b>استعمال:</b> غلط معلومات یا کسی دوسرے شخص کی معلومات اس کی اجازت کے بغیر درج نہ کریں۔</p><p><b>رابطہ:</b> <span dir=\"ltr\">support@yallavo.com</span></p>", "<p>Yallavo एक डिजिटल सेवा है जो आपके जवाबों और चुनावों से अंग्रेज़ी CV बनाती है। आप जो जानकारी डालते हैं उसकी सटीकता के लिए आप ज़िम्मेदार हैं।</p><p><b>कीमत:</b> AED 20, हर CV के लिए एक भुगतान, कोई सब्सक्रिप्शन नहीं। राशि अमेरिकी डॉलर (USD 5.45) में Creem के ज़रिए ली जाती है, इसलिए आपके बैंक की विनिमय दर के अनुसार अंतिम राशि थोड़ी अलग हो सकती है।</p><p><b>भुगतान के बाद:</b> आप 7 दिनों तक मुफ़्त में बदलाव करके फिर से डाउनलोड कर सकते हैं। भुगतान के बाद नाम नहीं बदलता, क्योंकि हर भुगतान एक व्यक्ति के CV के लिए है।</p><p><b>नौकरी की कोई गारंटी नहीं:</b> टेम्पलेट ATS सिस्टम में सही पढ़े जाने के लिए बनाए गए हैं, लेकिन ये सिस्टम हर कंपनी में अलग होते हैं, और हम नौकरी या इंटरव्यू की गारंटी नहीं देते।</p><p><b>उपयोग:</b> गलत जानकारी, या किसी दूसरे व्यक्ति की जानकारी उसकी अनुमति के बिना न डालें।</p><p><b>संपर्क:</b> <span dir=\"ltr\">support@yallavo.com</span></p>"]],
+refund:[["سياسة الاسترداد","Refund policy","رقم کی واپسی کی پالیسی","रिफ़ंड नीति"],["<p>لأن السيرة منتج رقمي يُسلَّم فوراً، <b>لا يُسترد المبلغ بعد التحميل الناجح</b>. يمكنك بدلاً من ذلك التعديل وإعادة التحميل مجاناً لمدة 7 أيام.</p><p>نعيد المبلغ كاملاً في حالتين فقط: إذا فشل إنشاء الملف أو تحميله لسبب تقني، أو إذا خُصم المبلغ مرتين.</p><p>لطلب الاسترداد راسلنا على <span dir=\"ltr\">support@yallavo.com</span>. يتم الاسترداد عبر Creem إلى البطاقة نفسها، وتختلف مدة ظهوره حسب البنك.</p>", "<p>Because your CV is a digital product delivered instantly, <b>payments are not refundable after a successful download</b>. Instead, you can edit and download again for free for 7 days.</p><p>We refund in full in two cases only: if the file fails to generate or download for a technical reason, or if you were charged twice.</p><p>To request a refund, email <span dir=\"ltr\">support@yallavo.com</span>. Refunds are made through Creem to the same card; how long they take to appear depends on your bank.</p>", "<p>چونکہ سی وی ایک ڈیجیٹل پروڈکٹ ہے جو فوراً فراہم ہو جاتی ہے، <b>کامیاب ڈاؤن لوڈ کے بعد رقم واپس نہیں ہوتی</b>۔ اس کے بجائے آپ 7 دن تک مفت ترمیم اور دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔</p><p>ہم صرف دو صورتوں میں پوری رقم واپس کرتے ہیں: اگر فائل کسی تکنیکی وجہ سے نہ بن سکے یا ڈاؤن لوڈ نہ ہو، یا اگر رقم دو بار کٹ گئی ہو۔</p><p>رقم کی واپسی کے لیے <span dir=\"ltr\">support@yallavo.com</span> پر ای میل کریں۔ واپسی Creem کے ذریعے اسی کارڈ پر ہوتی ہے، اور اس کے ظاہر ہونے کا وقت بینک پر منحصر ہے۔</p>", "<p>क्योंकि CV एक डिजिटल उत्पाद है जो तुरंत दिया जाता है, <b>सफल डाउनलोड के बाद राशि वापस नहीं होती</b>। इसके बजाय आप 7 दिनों तक मुफ़्त में बदलाव करके फिर से डाउनलोड कर सकते हैं।</p><p>हम केवल दो स्थितियों में पूरी राशि लौटाते हैं: अगर फ़ाइल किसी तकनीकी कारण से न बने या डाउनलोड न हो, या अगर राशि दो बार कट गई हो।</p><p>रिफ़ंड के लिए <span dir=\"ltr\">support@yallavo.com</span> पर ईमेल करें। रिफ़ंड Creem के ज़रिए उसी कार्ड पर होता है, और उसके दिखने का समय बैंक पर निर्भर है।</p>"]]
 };
 
 const clean=s=>String(s).replace(/[<>{}\\\u0000-\u001F\u007F​-‏‪-‮]/g,'');
@@ -664,7 +782,7 @@ const pdfName=ph=>`${D.name}_${D.title}_CV${ph?'_photo':''}`.replace(/[^A-Za-z0-
 async function downloadCV(ph){
  const msg=$('dlmsg');const say=t=>{if(msg)msg.textContent=t};
  if(!D.paid)return;
- if(LIVE){say(L('جاري تجهيز الملف…','Preparing your file…'));try{try{await api('update',{order_id:D.order,model:cvModel()})}catch(u){const us=u&&u.status;if(us===410){say(L('انتهت مدة التعديل (7 أيام). يُحمَّل آخر نسخة محفوظة.','The 7-day edit period has ended. Downloading the last saved version.'))}else if(us===403){say(L('لا يمكن تغيير الاسم بعد الدفع. يُحمَّل آخر نسخة محفوظة.','The name cannot be changed after payment. Downloading the last saved version.'))}else if(us===400){say(L('بعض التعديلات غير صالحة ولم تُحفظ. يُحمَّل آخر نسخة محفوظة.','Some edits are not valid and were not saved. Downloading the last saved version.'))}else if(us===429){say(L('طلبات كثيرة. انتظر دقيقة ثم حاول.','Too many requests. Wait a minute and try again.'));return}}const r=await api('pdf',{order_id:D.order,photo:!!ph});const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.headers.get('x-filename')||'Yallavo_CV.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}catch(x){if(x&&x.status===402){D.paid=false;save();say(L('لم يتم تأكيد الدفع لهذا الطلب.','Payment for this order is not confirmed.'));setTimeout(all,1500)}else say(L('تعذّر التحميل. تأكد من الاتصال وحاول مرة أخرى.','Download failed. Check your connection and try again.'))}return}
+ if(LIVE){say(L('جاري تجهيز الملف…','Preparing your file…'));try{if((D.name||'').trim())try{await api('update',{order_id:D.order,model:cvModel()})}catch(u){const us=u&&u.status;if(us===410){say(L('انتهت مدة التعديل (7 أيام). يُحمَّل آخر نسخة محفوظة.','The 7-day edit period has ended. Downloading the last saved version.'))}else if(us===403){say(L('لا يمكن تغيير الاسم بعد الدفع. يُحمَّل آخر نسخة محفوظة.','The name cannot be changed after payment. Downloading the last saved version.'))}else if(us===400){say(L('بعض التعديلات غير صالحة ولم تُحفظ. يُحمَّل آخر نسخة محفوظة.','Some edits are not valid and were not saved. Downloading the last saved version.'))}else if(us===429){say(L('طلبات كثيرة. انتظر دقيقة ثم حاول.','Too many requests. Wait a minute and try again.'));return}}const r=await api('pdf',{order_id:D.order,photo:!!ph});const blob=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=r.headers.get('x-filename')||'Yallavo_CV.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}catch(x){if(x&&x.status===402){D.paid=false;save();say(L('لم يتم تأكيد الدفع لهذا الطلب.','Payment for this order is not confirmed.'));setTimeout(all,1500)}else say(L('تعذّر التحميل. تأكد من الاتصال وحاول مرة أخرى.','Download failed. Check your connection and try again.'))}return}
  const buf=buildPDF(ph);if(!buf){say(L('تعذّر تجهيز الملف. أعد المحاولة.','Could not prepare the file. Please try again.'));return}
  if(!DL){say(L('التحميل غير متاح في هذه المعاينة. افتح الموقع في المتصفح أو على الكمبيوتر.','Downloading is not available in this view. Open the site in a browser or on a computer.'));return}
  try{await DL.save({filename:pdfName(ph),data:new Blob([buf],{type:'application/pdf'})});say(L('تم تحميل سيرتك ✓','Your CV was downloaded ✓'))}
@@ -757,6 +875,7 @@ pay:()=>D.paid?`<h2>${L('تم الدفع بنجاح ✓','Payment successful ✓
 <div class="dlbox"><button type="button" class="btn pri pay" id="dl_ats">${L('تحميل السيرة PDF','Download CV (PDF)')}</button>
 ${D.photo?`<button type="button" class="btn sec pay" id="dl_photo" style="margin-top:10px">${L('تحميل النسخة بالصورة PDF','Download photo version (PDF)')}</button>`:''}
 <p class="hint" id="dlmsg" style="margin-top:10px">${L('النسخة الأولى بدون صورة للتقديم على مواقع التوظيف.','The first version has no photo, for job portals.')}</p></div>
+${LIVE&&D.order?`<div class="cardbox" style="margin-top:14px"><b>${L('احفظ رابط سيرتك','Save your CV link','اپنی سی وی کا لنک محفوظ کریں','अपने CV का लिंक सेव करें')}</b><p class="hint">${L('بهذا الرابط تعود لتحميل سيرتك من أي جهاز خلال 7 أيام. لا تشاركه مع أحد.','Use this link to download your CV again from any device within 7 days. Do not share it.','اس لنک سے آپ 7 دن کے اندر کسی بھی ڈیوائس سے اپنی سی وی دوبارہ ڈاؤن لوڈ کر سکتے ہیں۔ اسے کسی کے ساتھ شیئر نہ کریں۔','इस लिंक से आप 7 दिनों के भीतर किसी भी डिवाइस से अपना CV फिर से डाउनलोड कर सकते हैं। इसे किसी के साथ साझा न करें।')}</p><input id="olink" readonly dir="ltr" aria-label="${L('رابط السيرة','CV link','سی وی لنک','CV लिंक')}" value="${esc(location.origin+location.pathname+'?order='+D.order)}" style="width:100%;margin-top:8px"><button type="button" class="btn sec" id="copylink" style="width:100%;margin-top:8px">${L('نسخ الرابط','Copy link','لنک کاپی کریں','लिंक कॉपी करें')}</button></div>`:''}
 <button type="button" class="btn sec" id="restart" style="width:100%;margin-top:18px">${L('إنشاء سيرة جديدة','Create a new CV')}</button>`
 :`<h2>${L('الدفع وتحميل السيرة','Payment and download')}</h2><p class="hint">${L('اختر القالب، ثم ادفع بالبطاقة. تظهر سيرتك كاملة وتحمّلها PDF فور نجاح الدفع.','Pick a template, then pay by card. Your full CV appears and downloads as a PDF right after payment.')}</p>
 <div class="tsel">${TPLS.map(([k,t,te])=>`<button type="button" class="chip" data-tpl="${k}" aria-pressed="${D.tpl===k}">${L(t,te)}</button>`).join('')}</div>
@@ -859,8 +978,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  const err=m=>{const x=$('err');if(x)x.textContent=m};
  if(d.smp){document.querySelectorAll('[data-smp]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#sbox .paper').forEach((p,i)=>p.hidden=i!==+d.smp);scaleSamples();return}
- if(d.info){const[h,c]=INFO[d.info];$('infot').textContent=L(h[0],h[1]);$('infob').innerHTML=L(c[0],c[1]);$('info').classList.add('open');$('infoclose').focus();return}
+ if(d.info){const[h,c]=INFO[d.info];$('infot').textContent=L(h[0],h[1],h[2],h[3]);$('infob').innerHTML=L(c[0],c[1],c[2],c[3]);$('info').classList.add('open');$('infoclose').focus();return}
  if(b.id==='infoclose'){$('info').classList.remove('open');return}
+ if(b.id==='copylink'){const i=$('olink');const ok=()=>{b.textContent=L('تم النسخ ✓','Copied ✓','کاپی ہو گیا ✓','कॉपी हो गया ✓')};try{navigator.clipboard.writeText(i.value).then(ok,()=>{i.select();document.execCommand('copy');ok()})}catch(x){i.select();document.execCommand('copy');ok()}return}
  if(d.tpl){D.tpl=d.tpl;all();return}
  if(d.wp){D.withPhoto=d.wp==='1';all();return}
  if(!wiz.contains(b))return;
