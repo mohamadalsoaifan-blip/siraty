@@ -1,4 +1,4 @@
-# Siraty — سيرتي
+# Yallavo — يلّافو
 
 ATS-friendly English CV builder for Gulf job seekers.
 
