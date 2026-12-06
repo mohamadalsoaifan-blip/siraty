@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-3ld1QsAxlNHj1vEvk/Go0tMNqsWAp027eLfi8ayWCVU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-8H4Q3oKoCUn0REJzM8EKrVBCsI3mYXwux9/asJCL6sM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co; object-src 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -754,6 +754,8 @@ async function downloadCV(ph){
  catch(e){const c=e&&e.code;say(c==='declined'?L('ألغيت التحميل. اضغط مرة أخرى عندما تريد.','Download cancelled. Tap again when ready.'):c==='rate_limited'?L('انتظر لحظة ثم أعد المحاولة.','Wait a moment, then try again.'):c==='host_unavailable'?L('هذا التطبيق لا يستطيع حفظ الملفات. افتح الموقع في المتصفح.','This app cannot save files. Open the site in a browser.'):L('تعذّر التحميل. أعد المحاولة.','Download failed. Please try again.'))}
 }
 const LIVE=true,API='https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api';
+// Refuse to run inside another site's frame (clickjacking); GitHub Pages cannot send frame-ancestors.
+if(LIVE&&window.top!==window.self){document.documentElement.style.display='none';try{window.top.location.replace(location.href)}catch(e){}}
 async function api(p,body){const r=await fetch(API+'/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}return r}
 async function payLive(){const m=$('paymsg'),b=$('paylive');const say=t=>{if(m)m.textContent=t};if(b)b.disabled=true;say(L('جاري تجهيز صفحة الدفع الآمنة…','Preparing secure checkout…'));
  try{const r=await (await api('checkout',{model:cvModel(),email:D.email})).json();if(!r.url)throw 0;D.order=r.order_id;save();location.href=r.url}
