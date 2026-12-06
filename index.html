@@ -142,6 +142,22 @@
   font-weight: 600;
   src: url(fonts/source-serif-4-latin-600-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/source-serif-4-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/source-serif-4-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }</style>
 <style>
 /* VOICE: calm, trustworthy career service for Gulf job seekers
@@ -428,13 +444,13 @@ select.need{border-color:var(--acc);box-shadow:0 0 0 2px rgba(232,87,58,.25)}
 .paper h3{font-size:30px;margin:0;letter-spacing:-.01em}
 .paper .jt{font-size:16px;font-weight:600;margin-top:2px}
 .paper .ct{font-size:13px;color:#444;margin-top:5px}
-.paper h4{font-size:13.5px;margin:20px 0 7px;padding-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.paper h4{font-size:13px;margin:22px 0 8px;padding-bottom:4px;text-transform:uppercase;letter-spacing:.12em}
 .paper ul{margin:3px 0 6px;padding-left:16px}.paper li{margin:1px 0}
-.paper .jr{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:6px}
+.paper .jr{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-top:10px}.paper .jr span+span{font-weight:400;color:#606060;font-size:13px;white-space:nowrap}.paper .jt{margin-top:4px}
 .paper .ph{color:#b5b5b5}
-.T-classic header{text-align:center}.T-classic h4{border-bottom:1.5px solid #1a1a1a}.T-classic .jt{color:#333}
-.T-modern h3,.T-modern .jt,.T-modern h4{color:#0b5d63}.T-modern h4{border-bottom:2px solid #0b5d63}
-.T-exec h3{font-family:"Source Serif 4",Georgia,serif;font-size:33px;font-weight:600}.T-exec header{border-bottom:3px solid #1a1a1a;padding-bottom:10px}.T-exec h4{border-bottom:1px solid #999}.T-exec .jt{color:#444}
+.T-classic header{text-align:center}.T-classic h4{border-bottom:1.2px solid #1a1a1a}.T-classic .jt{color:#373737}
+.T-modern h3,.T-modern .jt,.T-modern h4{color:#0b5d63}.T-modern{border-top:9px solid #0b5d63}.T-modern h4{border-bottom:1px solid #cedede;background:linear-gradient(#0b5d63,#0b5d63) left bottom/46px 3px no-repeat}.T-modern li::marker{color:#0b5d63}
+.T-exec h3{font-family:"Source Serif 4",Georgia,serif;font-size:36px;font-weight:600}.T-exec header{border-bottom:3px double #1a1a1a;padding-bottom:12px}.T-exec h4{border-bottom:1px solid #999;font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;letter-spacing:.14em}.T-exec .jt{color:#464646;text-transform:uppercase;letter-spacing:.14em;font-size:13.5px}.paper.T-exec{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px}.T-exec .ct,.T-exec .jt,.T-exec .jr span+span{font-family:Inter,Arial,sans-serif}.T-exec .sub{font-style:italic}
 .lock{filter:blur(4.5px);user-select:none;transition:filter .5s}
 .paid .lock{filter:none}
 .mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;font-family:"IBM Plex Sans Arabic",sans-serif;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.88) 30%)}
