@@ -1,0 +1,28 @@
+name: health-check
+# Checks the site and the server every 6 hours. A failed run makes GitHub email the repository owner.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Home page
+        run: |
+          body=$(curl -sfL --max-time 20 https://yallavo.com/)
+          echo "$body" | grep -q "Yallavo" || { echo "home page missing brand"; exit 1; }
+      - name: Guide page, sitemap and translations
+        run: |
+          for u in /ats-cv-guide/ /sitemap.xml /i18n/opt_ar.js /i18n/opt_ur.js /i18n/opt_hi.js /unis.js; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://yallavo.com$u")
+            echo "$u $code"; test "$code" = "200"
+          done
+      - name: API answers
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST \
+            -H "content-type: application/json" \
+            -d '{"order_id":"00000000-0000-4000-8000-000000000000"}' \
+            https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api/order)
+          echo "api $code"; test "$code" = "404"
