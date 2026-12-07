@@ -26,3 +26,11 @@ jobs:
             -d '{"order_id":"00000000-0000-4000-8000-000000000000"}' \
             https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api/order)
           echo "api $code"; test "$code" = "404"
+      - name: Bot check guards checkout and link recovery
+        run: |
+          for r in checkout recover; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST -H "content-type: application/json" \
+              -d '{"email":"nobody@example.com","model":{"name":"X","title":"Y"}}' \
+              https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api/$r)
+            echo "$r $code"; test "$code" = "403"
+          done
