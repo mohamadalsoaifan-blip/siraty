@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-BUyZLh4Q2jIDodLDGh8hDK92Zf1WT5q8bTcuGLHcZcI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-lREKh4F1ML5lYIVo4Z9KQngbeazRJVlGiWVt4cwTKlQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -382,6 +382,7 @@ input.en{direction:ltr;text-align:left}
 .chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);cursor:pointer;font-size:15px;text-align:start}
 .chip.en{direction:ltr}
 .tsw{margin-top:12px;min-height:65px}
+.scorebox{margin:14px 0}.sch{display:flex;justify-content:space-between;align-items:center;gap:12px}.scn{font-size:30px;font-weight:700;line-height:1}.scn small{font-size:14px;font-weight:500;color:var(--mut)}.scn.ok{color:var(--teal2)}.scn.mid{color:#8a5300}.scn.low{color:#b03a1e}@media(prefers-color-scheme:dark){.scn.mid{color:#f2b851}.scn.low{color:#ff9a80}.scorebox .iss li{color:#ff9a80}}.scorebox ul{margin:8px 0;padding-inline-start:20px}.scorebox li{margin:6px 0;line-height:1.6}.scorebox .iss li{color:#b03a1e}.scorebox .x{font-size:14px;margin-inline-start:6px}.scorebox details{margin-top:8px}.scorebox summary{cursor:pointer;font-size:14px;color:var(--mut)}
 .chip.bi{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.4}.bi .te{font:12.5px/1.4 Inter,Arial,sans-serif;opacity:.72;direction:ltr;unicode-bidi:isolate}.vopt.bi{direction:inherit;text-align:start;display:flex;flex-direction:column;gap:3px}.vopt.bi .tl{font-size:15px}
 .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
@@ -817,6 +818,68 @@ let polls=0;
 async function checkOrder(manual){if(!D.order||D.paid)return;const m=$('paymsg');if(manual&&m)m.textContent=L('جاري التحقق…','Checking…');
  try{const r=await (await api('order',{order_id:D.order})).json();if(r.status==='paid'){D.paid=true;D.paidAt=D.paidAt||Date.now();D.sk='pay';all();return}if(manual&&m)m.textContent=L('لم يصلنا تأكيد الدفع بعد. إذا دفعت، انتظر دقيقة ثم اضغط تحقق.','Payment not confirmed yet. If you paid, wait a minute and tap Check.')}catch(e){}
  if(!manual&&++polls<40)setTimeout(checkOrder,3000)}
+/* ---------- CV quality score: rule-based, rules shown to the user, no AI and no promise about any ATS ---------- */
+function cvScore(){
+ const R=[],add=(g,pts,max,ok,msg,go)=>R.push({g,pts:ok?max:pts,max,ok,msg,go});
+ const nowM=CY*12+NOW.getMonth(),emailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(D.email||''),pn=(D.pnum||'').replace(/\D/g,'');
+ // contact (10)
+ add('c',0,2,!!(D.name||'').trim(),L('أضف اسمك الكامل','Add your full name','اپنا پورا نام لکھیں','अपना पूरा नाम लिखें'),'me');
+ add('c',0,3,emailOk,L('أضف بريداً إلكترونياً صحيحاً','Add a valid email address','درست ای میل لکھیں','सही ईमेल लिखें'),'me');
+ add('c',0,3,pn.length>=7&&pn.length<=12,L('أضف رقم هاتف صحيح','Add a valid phone number','درست فون نمبر لکھیں','सही फ़ोन नंबर लिखें'),'me');
+ add('c',0,2,!!D.city,L('أضف المدينة التي تقيم فيها','Add the city you live in','اپنا شہر لکھیں','अपना शहर लिखें'),'me');
+ // title (5)
+ add('t',0,5,!!(D.title||'').trim(),L('اختر مسمى وظيفياً واضحاً','Choose a clear job title','واضح عہدہ منتخب کریں','साफ़ पद चुनें'),'title');
+ // summary (10)
+ const tech=D.skills.filter(s=>!SOFT.includes(s));
+ add('s',6,10,tech.length>0,L('اختر مهارات تقنية حتى يذكرها ملخصك','Pick technical skills so your summary can mention them','تکنیکی مہارتیں چنیں تاکہ خلاصے میں آئیں','तकनीकी कौशल चुनें ताकि सारांश में आएं'),'skl');
+ // experience or, without experience, education + skills (30)
+ if(D.noexp){
+  add('x',0,15,!!(D.deg&&D.uni&&D.gy),L('أكمل بيانات تعليمك: الدرجة والجامعة وسنة التخرج','Complete your education: degree, institution and graduation year','تعلیم مکمل کریں: ڈگری، ادارہ اور سال','शिक्षा पूरी करें: डिग्री, संस्थान और वर्ष'),'edu');
+  add('x',D.skills.length*3,15,D.skills.length>=5,L('اختر 5 مهارات على الأقل','Pick at least 5 skills','کم از کم 5 مہارتیں چنیں','कम से कम 5 कौशल चुनें'),'skl');
+ }else{
+  const J=D.jobs.filter(j=>j.title||j.comp);
+  const basics=J.length&&J.every(j=>j.comp&&jStart(j)!=null&&jEnd(j)!=null);
+  add('x',0,10,basics,L('أكمل اسم الشركة وتاريخي البداية والنهاية لكل وظيفة','Complete the company and start/end dates for every job','ہر نوکری کے لیے کمپنی اور تاریخیں مکمل کریں','हर नौकरी के लिए कंपनी और तारीख़ें पूरी करें'),'exp');
+  const few=J.filter(j=>j.tasks.length<3).length;
+  add('x',Math.max(0,10-few*4),10,J.length&&!few,L('اختر 3 مهام على الأقل لكل وظيفة','Pick at least 3 tasks for each job','ہر نوکری کے لیے کم از کم 3 کام چنیں','हर नौकरी के लिए कम से कम 3 काम चुनें'),'exp');
+  const num=J.filter(j=>j.tasks.some(o=>VAR[o.t]&&/\d/.test(taskText(o)))).length;
+  add('x',J.length?Math.round(10*num/J.length):0,10,J.length&&num===J.length,L('أضف رقماً واحداً على الأقل في مهام كل وظيفة (مثل عدد الحسابات أو الفريق)، فالأرقام تجعل خبرتك أوضح','Add at least one number to each job’s tasks (such as how many accounts or people), numbers make your experience clearer','ہر نوکری کے کاموں میں کم از کم ایک عدد شامل کریں (جیسے اکاؤنٹس یا ٹیم کی تعداد)','हर नौकरी के कामों में कम से कम एक संख्या जोड़ें (जैसे खाते या टीम की संख्या)'),'exp');
+ }
+ // education (10)
+ add('e',(D.deg?4:0)+(D.uni?4:0),10,!!(D.deg&&D.uni&&D.gy),L('أكمل الدرجة والجامعة وسنة التخرج','Complete degree, institution and graduation year','ڈگری، ادارہ اور سال مکمل کریں','डिग्री, संस्थान और वर्ष पूरा करें'),'edu');
+ // skills (15)
+ add('k',Math.min(8,D.skills.length*2),8,D.skills.length>=5,L('اختر 5 مهارات على الأقل','Pick at least 5 skills','کم از کم 5 مہارتیں چنیں','कम से कम 5 कौशल चुनें'),'skl');
+ add('k',tech.length*2,4,tech.length>=2,L('اختر مهارتين تقنيتين على الأقل (برامج أو أنظمة أو أدوات)','Pick at least 2 technical skills (software, systems or tools)','کم از کم 2 تکنیکی مہارتیں چنیں','कम से कम 2 तकनीकी कौशल चुनें'),'skl');
+ add('k',0,3,new Set(D.skills.map(s=>s.toLowerCase())).size===D.skills.length,L('احذف المهارات المكررة','Remove repeated skills','دہرائی گئی مہارتیں ہٹائیں','दोहराए गए कौशल हटाएं'),'skl');
+ // languages (5)
+ add('l',D.langs.length?2:0,5,D.langs.some(l=>l.l==='English'&&l.lv)&&D.langs.every(l=>l.lv),L('أضف الإنجليزية مع مستواك، وحدد مستوى كل لغة','Add English with your level, and set a level for each language','انگریزی اپنی سطح کے ساتھ شامل کریں اور ہر زبان کی سطح لکھیں','अंग्रेज़ी अपने स्तर के साथ जोड़ें और हर भाषा का स्तर चुनें'),'skl');
+ // consistency (10)
+ const iss=cvIssues();
+ add('d',Math.max(0,10-iss.length*4),10,!iss.length,L('أصلح التنبيهات الحمراء أعلاه','Fix the red warnings above','اوپر دی گئی سرخ تنبیہات درست کریں','ऊपर दी गई लाल चेतावनियां ठीक करें'),'exp');
+ // format (5): fixed by the templates
+ add('f',5,5,true,L('القالب بعمود واحد ونص حقيقي وعناوين معيارية','One-column template, real text, standard headings','ایک کالم، اصل متن، معیاری عنوانات','एक कॉलम, असली टेक्स्ट, मानक शीर्षक'),'');
+ const score=R.reduce((a,r)=>a+Math.min(r.pts,r.max),0);
+ return{score,R,iss}}
+/* problems that need a look before paying; warnings only, nothing is blocked here */
+function cvIssues(){
+ const out=[],nowM=CY*12+NOW.getMonth(),seen=new Set();
+ if(!D.noexp)D.jobs.forEach((j,i)=>{const n=j.title||j.comp||L(`الوظيفة ${i+1}`,`Job ${i+1}`);const a=jStart(j),b=j.cur?null:(j.ty&&j.tm?(+j.ty)*12+mi(j.tm):null);
+  if(a!=null&&a>nowM)out.push(L(`«${n}»: تاريخ البداية في المستقبل.`,`“${n}”: the start date is in the future.`,`«${n}»: شروع کی تاریخ مستقبل میں ہے۔`,`«${n}»: शुरुआत की तारीख़ भविष्य में है।`));
+  if(a!=null&&b!=null&&b<a)out.push(L(`«${n}»: تاريخ النهاية قبل تاريخ البداية.`,`“${n}”: the end date is before the start date.`,`«${n}»: اختتام کی تاریخ شروع سے پہلے ہے۔`,`«${n}»: समाप्ति की तारीख़ शुरुआत से पहले है।`));
+  if(b!=null&&b>nowM)out.push(L(`«${n}»: تاريخ النهاية في المستقبل. إذا كنت ما زلت فيها، اختر «أعمل هنا حالياً».`,`“${n}”: the end date is in the future. If you still work there, tick “I currently work here”.`,`«${n}»: اختتام کی تاریخ مستقبل میں ہے۔ اگر ابھی وہیں کام کرتے ہیں تو «یہ میری موجودہ نوکری ہے» چنیں۔`,`«${n}»: समाप्ति की तारीख़ भविष्य में है। अगर अभी वहीं काम करते हैं तो «यह मेरी मौजूदा नौकरी है» चुनें।`));
+  const k=(j.title+'|'+j.comp).toLowerCase();if(j.comp&&seen.has(k))out.push(L(`«${n}» مكررة مرتين.`,`“${n}” appears twice.`,`«${n}» دو بار درج ہے۔`,`«${n}» दो बार दर्ज है।`));seen.add(k)});
+ if(D.jobs.filter(j=>j.cur).length>1&&!D.noexp)out.push(L('أكثر من وظيفة محددة كوظيفة حالية. تأكد أن هذا صحيح.','More than one job is marked as current. Check that this is right.','ایک سے زیادہ نوکریاں موجودہ کے طور پر نشان زد ہیں۔ تصدیق کریں۔','एक से ज़्यादा नौकरियां मौजूदा के रूप में चिह्नित हैं। जांच लें।'));
+ if(D.gy&&+D.gy>CY+1)out.push(L('سنة التخرج بعيدة في المستقبل.','The graduation year is far in the future.','گریجویشن کا سال بہت آگے ہے۔','स्नातक का वर्ष बहुत आगे है।'));
+ if(D.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(D.email))out.push(L('البريد الإلكتروني غير صحيح.','The email address looks wrong.','ای میل درست نہیں لگتی۔','ईमेल सही नहीं लगता।'));
+ const pn=(D.pnum||'').replace(/\D/g,'');if(D.pnum&&(pn.length<7||pn.length>12))out.push(L('رقم الهاتف غير صحيح.','The phone number looks wrong.','فون نمبر درست نہیں لگتا۔','फ़ोन नंबर सही नहीं लगता।'));
+ const nl=/[^\x20-\x7EÀ-ɏ]/;['name','title','uni','city'].forEach(f=>{if(D[f]&&nl.test(D[f]))out.push(L('بعض البيانات مكتوبة بحروف غير إنجليزية. السيرة بالإنجليزية، فاكتبها بالحروف الإنجليزية.','Some details use non-English letters. The CV is in English, so write them in English letters.','کچھ معلومات انگریزی کے علاوہ حروف میں ہیں۔ سی وی انگریزی میں ہے، اس لیے انگریزی حروف استعمال کریں۔','कुछ जानकारी अंग्रेज़ी के अलावा अक्षरों में है। CV अंग्रेज़ी में है, इसलिए अंग्रेज़ी अक्षर इस्तेमाल करें।'))});
+ return[...new Set(out)]}
+function scoreBox(){const{score,R,iss}=cvScore(),todo=R.filter(r=>!r.ok);
+ const col=score>=85?'ok':score>=65?'mid':'low';
+ return`<div class="cardbox scorebox"><div class="sch"><b>${L('تقييم جودة سيرتك','Your CV quality check','آپ کی سی وی کا معیار','आपके CV की गुणवत्ता')}</b><span class="scn ${col}">${score}<small>/100</small></span></div>
+ ${iss.length?`<ul class="iss">${iss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${todo.length?`<p class="hint">${L('لرفع التقييم:','To improve it:','بہتر بنانے کے لیے:','सुधारने के लिए:')}</p><ul class="todo">${todo.map(r=>`<li>${esc(r.msg)}${r.go?` <button type="button" class="x" data-go="${r.go}">${L('تعديل','Edit','ترمیم','बदलें')}</button>`:''}</li>`).join('')}</ul>`:`<p class="hint">${L('ممتاز، سيرتك مكتملة حسب قواعدنا.','Great, your CV is complete by our rules.','بہترین، ہمارے اصولوں کے مطابق آپ کی سی وی مکمل ہے۔','बढ़िया, हमारे नियमों के अनुसार आपका CV पूरा है।')}</p>`}
+ <details><summary>${L('كيف نحسب التقييم؟','How is this scored?','یہ اسکور کیسے بنتا ہے؟','यह स्कोर कैसे बनता है?')}</summary><p class="hint">${L('تقييم داخلي بقواعد ثابتة: بيانات التواصل 10، المسمى 5، الملخص 10، الخبرة 30، التعليم 10، المهارات 15، اللغات 5، سلامة التواريخ والبيانات 10، التنسيق 5. لا يضمن اجتياز أي نظام توظيف، لكنه يساعدك على سيرة أكمل.','An internal check with fixed rules: contact 10, title 5, summary 10, experience 30, education 10, skills 15, languages 5, dates and data 10, format 5. It does not guarantee passing any hiring system; it helps you make the CV more complete.','مقررہ اصولوں پر اندرونی جانچ: رابطہ 10، عہدہ 5، خلاصہ 10، تجربہ 30، تعلیم 10، مہارتیں 15، زبانیں 5، تاریخیں اور معلومات 10، فارمیٹ 5۔ یہ کسی بھرتی سسٹم میں کامیابی کی ضمانت نہیں، بس سی وی کو مکمل بنانے میں مدد دیتی ہے۔','तय नियमों पर आंतरिक जांच: संपर्क 10, पद 5, सारांश 10, अनुभव 30, शिक्षा 10, कौशल 15, भाषाएं 5, तारीख़ें और जानकारी 10, फ़ॉर्मेट 5। यह किसी भर्ती सिस्टम में सफलता की गारंटी नहीं, बस CV को पूरा बनाने में मदद करती है।')}</p></details></div>`}
 function liveBox(){return D.order?`<div class="cardbox"><b>${L('بانتظار تأكيد الدفع','Waiting for payment confirmation')}</b><p class="hint">${L('إذا أكملت الدفع، ستظهر سيرتك هنا خلال ثوانٍ.','If you completed the payment, your CV will appear here within seconds.')}</p><button type="button" class="btn pri pay" id="chkpay">${L('تحقق من الدفع','Check payment')}</button>${tsBox()}<button type="button" class="btn sec" id="paylive" style="margin-top:10px;width:100%">${L('فتح صفحة الدفع من جديد','Open checkout again')}</button><p class="hint" id="paymsg" style="margin-top:8px"></p></div>`
  :`<div class="cardbox"><div class="cbh"><b>${L('دفع آمن','Secure payment')}</b><span class="brands"><i>VISA</i><i>Mastercard</i><i>Apple Pay</i></span></div><p class="hint">${L('ستنتقل إلى صفحة دفع آمنة لمزوّد الدفع Creem، ثم تعود هنا تلقائياً لتحميل سيرتك. لا نرى بيانات بطاقتك ولا نحفظها.','You will go to a secure checkout page by our payment provider Creem, then come back here automatically to download your CV. We never see or store your card details.')}</p>${tsBox()}<button type="button" class="btn pri pay" id="paylive" style="margin-top:12px">${L('ادفع 10 دولارات','Pay $10')}</button><p class="hint" style="margin:8px 0 0;text-align:center">${L('يُحصَّل بالدولار: 10$ (≈ 37 درهماً)','Charged in US dollars: $10 (≈ AED 37)','ڈالر میں وصولی: 10 ڈالر (≈ 37 درہم)','डॉलर में लिया जाएगा: $10 (≈ AED 37)')}</p><p class="hint" id="paymsg" style="margin:8px 0 0"></p><p class="hint" style="margin:8px 0 0;text-align:center">${L('دفعة واحدة · لا اشتراك','One payment · No subscription')}</p></div>`}
 const luhn=n=>{let s=0,alt=false;for(let i=n.length-1;i>=0;i--){let d=+n[i];if(alt){d*=2;if(d>9)d-=9}s+=d;alt=!alt}return s%10===0};
@@ -902,7 +965,7 @@ ${LIVE&&D.order?`<div class="cardbox" style="margin-top:14px"><b>${L('احفظ �
 <button type="button" class="btn sec" id="restart" style="width:100%;margin-top:18px">${L('إنشاء سيرة جديدة','Create a new CV')}</button>`
 :`<h2>${L('الدفع وتحميل السيرة','Payment and download')}</h2><p class="hint">${L('اختر القالب، ثم ادفع بالبطاقة. تظهر سيرتك كاملة وتحمّلها PDF فور نجاح الدفع.','Pick a template, then pay by card. Your full CV appears and downloads as a PDF right after payment.')}</p>
 <div class="tsel">${TPLS.map(([k,t,te])=>`<button type="button" class="chip" data-tpl="${k}" aria-pressed="${D.tpl===k}">${L(t,te)}</button>`).join('')}</div>
-${LIVE?liveBox():`<div class="cardbox"><div class="cbh"><b>${L('الدفع بالبطاقة','Pay by card')}</b><span class="brands"><i>VISA</i><i>Mastercard</i></span></div>
+${scoreBox()}${LIVE?liveBox():`<div class="cardbox"><div class="cbh"><b>${L('الدفع بالبطاقة','Pay by card')}</b><span class="brands"><i>VISA</i><i>Mastercard</i></span></div>
 <p class="hint" style="margin:0 0 6px">${L('بطاقات الدفع المسبق والائتمان (Debit / Credit)','Debit and credit cards')}</p>
 <div class="fake">${L('نموذج تجريبي: لا يتم أي دفع حقيقي، ولا تُدخل بطاقتك الحقيقية. استخدم بطاقة الاختبار 4242 4242 4242 4242 وأي تاريخ مستقبلي وأي رمز من 3 أرقام.','Demo only: no real payment is made, so do not enter your real card. Use the test card 4242 4242 4242 4242, any future date and any 3-digit code.')}</div>
 <label class="f" for="c_name">${L('الاسم على البطاقة','Name on card')}</label><input type="text" id="c_name" class="en" autocomplete="off" maxlength="40" placeholder="AHMAD KHALIL">
