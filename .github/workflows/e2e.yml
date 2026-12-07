@@ -1,0 +1,18 @@
+name: e2e-live-test
+# Manual end-to-end check of the live site (Creem test mode). Screenshots are saved as an artifact.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright==1.49.0 && python -m playwright install --with-deps chromium && mkdir -p shots
+      - run: xvfb-run -a python .github/e2e/run.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
