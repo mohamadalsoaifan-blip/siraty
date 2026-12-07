@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-eMRsqT0KBGgArTG35PBIx6JwQWUZ3iUXKNAnySbwDqI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-23ZeVK3xjFUBhKnfj39asVd2XYMkvXTxnkv6KEYrYdc=' 'sha256-QYgvsRpv6JijCUmkSVHdrejw/OLDwcrqoUFlWAufdbc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1021,8 +1021,11 @@ function need(){
  if(k==='skl'&&D.langs.some(l=>!l.lv))return L('اختر مستواك في كل لغة أضفتها.','Choose your level for each language you added.','ہر زبان میں اپنی سطح منتخب کریں۔','हर भाषा में अपना स्तर चुनें।');
  return'';
 }
+/* anonymous step counts (no cookies, no identifiers): each step is counted at most once per browser tab */
+const ev=s=>{if(!LIVE)return;try{const k='ev_'+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(API+'/ev',{method:'POST',body:JSON.stringify({s,l:UI}),keepalive:true}).catch(()=>{})}catch(e){}};
 function renderWiz(){
  const a=act(),i=idx();if(D.sk!==a[i].k)D.sk=a[i].k;
+ ev('start');ev(D.sk);if(D.field&&D.sk!=='field')ev('f:'+D.field);
  $('prog').innerHTML=a.map((s,x)=>`<i class="${x<=i?'on':''}"></i>`).join('');
  const k=D.sk;
  wiz.innerHTML=`<div class="stepn">${L(`الخطوة ${i+1} من ${a.length}`,`Step ${i+1} of ${a.length}`,`مرحلہ ${i+1} از ${a.length}`,`चरण ${i+1} / ${a.length}`)} · ${L(a[i].t,a[i].e)}</div>${views[k]()}
@@ -1154,6 +1157,7 @@ function route(){const b=location.hash==='#build';$('builder').hidden=!b;$('land
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#landing a[href="#build"]');if(a)D.sk='field'},true);
 if(LIVE){try{const q=new URLSearchParams(location.search).get('order');if(q&&/^[0-9a-f-]{36}$/.test(q)){if(q===D.own){D.order=q;D.foreign=false;D.paid=D.ownPaid;D.paidAt=D.ownAt}else if(D.order!==q){if(!D.foreign&&D.order){D.own=D.order;D.ownPaid=D.paid;D.ownAt=D.paidAt}D.paid=false;D.foreign=true;D.paidAt=0}D.order=q;D.sk='pay';save();history.replaceState(null,'',location.pathname+'#build')}}catch(e){}if(D.order&&!D.paid)setTimeout(checkOrder,500)}
 window.addEventListener('hashchange',route);route();
+if(!location.hash||location.hash==='#')ev('visit');
 try{const m=$('mcta'),els=['.hero .btn.pri','#price','#start','footer'].map(q=>document.querySelector(q)).filter(Boolean);if(m&&els.length===4&&'IntersectionObserver'in window){const vis=new Set([els[0]]);const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));m.hidden=vis.size>0});els.forEach(x=>io.observe(x))}}catch(e){}
 }
 </script>

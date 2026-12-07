@@ -34,3 +34,7 @@ jobs:
               https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api/$r)
             echo "$r $code"; test "$code" = "403"
           done
+      - name: Step counter answers (an unknown step is not counted)
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 -X POST -d '{"s":"zzz","l":"ar"}' https://xbeewdfqzcluinegrlqh.supabase.co/functions/v1/api/ev)
+          echo "ev $code"; test "$code" = "204"
