@@ -224,7 +224,7 @@ h2.sh{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;text-wra
 .sheet i{display:block;height:5px;background:#e3e7e8;border-radius:3px;margin:4px 0}
 .s1{inset-inline-end:8%;bottom:-40px;transform:rotate(4deg)}.s2{inset-inline-end:30%;bottom:-70px;transform:rotate(-5deg)}
 .smp{position:absolute;top:10px;inset-inline-end:0;font-size:12px;opacity:.6}
-@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.stack{height:300px}.sheet{width:220px}.s1{inset-inline-end:4%}.s2{inset-inline-end:36%}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.stack{height:340px;margin-top:8px}.sheet{width:220px}.s1{inset-inline-end:6%;bottom:-6px}.s2{inset-inline-end:38%;bottom:-24px}}
 </style>
 <header class="nav"><div class="in">
 <a class="logo" href="#"><svg class="ylogo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><path d="M15 18l11 20M37 18L24 47c-1.6 3.6-4 5-7.5 5" fill="none" stroke="#073F44" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="45" r="6" fill="#C4452A"/></svg><span class="i-en">Yallavo</span></a>
@@ -237,7 +237,7 @@ h2.sh{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;text-wra
 <h1><span class="i-en">Your English CV, the way Gulf employers want it</span></h1>
 <p><span class="i-en">Sent dozens of CVs and heard nothing back? The problem is usually the CV, not you. Answer simple questions, pick from ready-made options, and get a professional, ATS-friendly English CV as a PDF for $10.</span></p>
 <a class="btn pri" href="#build" style="font-size:18px"><span class="i-en">Create my CV now</span></a>
-<p class="reassure"><span class="i-en">Free until you finish · Pay only to download · No account needed</span></p>
+<p class="reassure"><span class="i-en">Pay only to download · No account</span></p>
 <ul class="ticks"><li><span class="i-en">200+ job titles</span></li><li><span class="i-en">18 fields</span></li><li><span class="i-en">Ready in 5 minutes</span></li><li><span class="i-en">In Arabic, Urdu and Hindi</span></li></ul>
 </div>
 <div class="stack" aria-hidden="true">
@@ -340,11 +340,12 @@ h2.sh{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;text-wra
 footer{background:#052f33;color:#fff;font-size:14px;padding:44px 0 0}
 .fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:32px}
 .fbrand p{margin:12px 0 0;opacity:.75;max-width:34ch;line-height:1.7}
+.gsub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;width:100%;margin-top:6px}.gsub>div{display:flex;flex-direction:column;align-items:flex-start}.gsub h4{font-size:13px;margin:10px 0 4px;opacity:.6;font-weight:600}
 .fcol h3{font-size:14px;margin:4px 0 8px;opacity:.65;font-weight:600;letter-spacing:.02em}
 .fcol{display:flex;flex-direction:column;align-items:flex-start}.fcol button,.fcol a{background:none;border:0;color:#fff;cursor:pointer;min-height:36px;font-size:14.5px;text-decoration:none;padding:0;opacity:.9;text-align:start}.fcol button:hover,.fcol a:hover{text-decoration:underline;opacity:1}
 #wa:empty{display:none}
 .fbot{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12);margin-top:32px;padding-block:18px 24px;font-size:13px;opacity:.7}
-@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px}.fbrand{grid-column:1/-1}footer{padding-bottom:70px}}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px}.fbrand,.fcol[aria-label=Guides]{grid-column:1/-1}footer{padding-bottom:70px}}
 </style>
 <section class="band faq" id="faq" style="background:var(--bg2)"><div class="in" style="max-width:820px">
 <h2 class="sh"><span class="i-en">FAQ</span></h2>
@@ -371,7 +372,7 @@ footer{background:#052f33;color:#fff;font-size:14px;padding:44px 0 0}
 <div class="mcta" id="mcta" hidden><a class="btn pri" href="#build"><span class="i-en">Create your CV · $10</span></a></div>
 <footer><div class="in fgrid">
 <div class="fbrand"><a class="logo" href="#"><svg class="ylogo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#fff"/><path d="M15 18l11 20M37 18L24 47c-1.6 3.6-4 5-7.5 5" fill="none" stroke="#073F44" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="45" r="6" fill="#C4452A"/></svg><span class="i-en">Yallavo</span></a><p><span class="i-en">ATS-friendly English CVs for job seekers in the UAE and the Gulf.</span></p></div>
-<nav class="fcol" aria-label="Guides"><h3><span class="i-en">CV guides</span></h3><a class="i-en" href="/uae-cv-format/" lang="en">UAE CV format</a></nav>
+<nav class="fcol" aria-label="Guides"><h3><span class="i-en">CV guides</span></h3><div class="i-ar gsub"><div><h4>حسب المهنة</h4></div><div><h4>حسب الدولة</h4></div></div><a class="i-en" href="/uae-cv-format/" lang="en">UAE CV format</a></nav>
 <nav class="fcol" aria-label="Yallavo"><h3><span class="i-en">Yallavo</span></h3><a class="i-en" href="/about-us/">About us</a><button type="button" data-info="privacy"><span class="i-en">Privacy</span></button><button type="button" data-info="terms"><span class="i-en">Terms</span></button><button type="button" data-info="refund"><span class="i-en">Refunds</span></button><span id="wa"></span><a href="mailto:support@yallavo.com" dir="ltr">support@yallavo.com</a></nav>
 </div><div class="in fbot"><span><span class="i-en">© 2026 Yallavo</span></span></div></footer>
 </div>
