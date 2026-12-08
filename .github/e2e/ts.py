@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         pg.on('response', lambda r: logs.append(f'resp {r.status}: {r.url[:120]}') if 'challenges.cloudflare.com' in r.url and r.status >= 400 else None)
         pg.goto(U + '#build'); ok = False
         for i in range(40):
-            ok = pg.evaluate("(()=>{try{return !!TS_TOK}catch(e){return 'noscope'}})()")
+            ok = pg.evaluate("(()=>{const i=document.querySelector('#tsw input[name=cf-turnstile-response]');return !!(i&&i.value)})()")
             if ok is True: break
             pg.wait_for_timeout(1000)
         out[mode] = {'token': ok, 'iframes': pg.locator('#tsw iframe').count(), 'turnstile_loaded': pg.evaluate("!!window.turnstile"),
