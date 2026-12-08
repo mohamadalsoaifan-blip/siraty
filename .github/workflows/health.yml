@@ -15,7 +15,7 @@ jobs:
           echo "$body" | grep -q "Yallavo" || { echo "home page missing brand"; exit 1; }
       - name: Guide page, sitemap and translations
         run: |
-          for u in /ats-cv-guide/ /sitemap.xml /i18n/opt_ar.js /i18n/opt_ur.js /i18n/opt_hi.js /unis.js; do
+          for u in /en/ /ur/ /hi/ /robots.txt /ats-cv-guide/ /sitemap.xml /i18n/opt_ar.js /i18n/opt_ur.js /i18n/opt_hi.js /unis.js; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "https://yallavo.com$u")
             echo "$u $code"; test "$code" = "200"
           done
