@@ -1,0 +1,21 @@
+name: turnstile-check
+# Manual: opens the live payment step and reports whether the bot check (Turnstile) passes. Creates no order.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium && mkdir -p shots
+      - run: xvfb-run -a python .github/e2e/ts.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
