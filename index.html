@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-vr2uJHdET5O+ZAmrLTkBlCP49MyIvqV6ijpz/SdmU3A=' 'sha256-QoxM9EDeeuJrjpPoqDjL/JbkxkuJ7QSd1LzYqv8gofU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-vr2uJHdET5O+ZAmrLTkBlCP49MyIvqV6ijpz/SdmU3A=' 'sha256-dl7/zA//804rRkS5qjbaY5BR2gZscAkZ8eWATYHYXUo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var m=location.pathname.match(/^\/(en|ur|hi)\//);if(m)v=m[1];var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="google-site-verification" content="SYatxA_FWHYlFhFu_wv-7zY3L4zKEFMEDLayMcmDvoA">
@@ -934,7 +934,12 @@ if(LIVE&&window.top!==window.self){document.documentElement.style.display='none'
 async function api(p,body){const r=await fetch(API+'/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});if(!r.ok){const e=new Error(String(r.status));e.status=r.status;throw e}return r}
 /* Cloudflare Turnstile bot check before checkout; the token is verified on the server */
 const TS_KEY='0x4AAAAAAGjs8FHOFLadyMxj';let TS_TOK='',TS_ID=null;
-function tsMount(id){const el=$(id||'tsw');if(!LIVE||!el||el.dataset.on)return;el.dataset.on='1';TS_TOK='';const go=()=>{try{TS_ID=window.turnstile.render(el,{sitekey:TS_KEY,language:UI==='ur'?'auto':UI,theme:'auto',size:'flexible',callback:t=>{TS_TOK=t},'expired-callback':()=>{TS_TOK=''},'error-callback':()=>{TS_TOK=''}})}catch(e){}};if(window.turnstile)go();else{window.__tsq=go;if(!window.__tsl){window.__tsl=1;const x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsready';window.__tsready=()=>{window.__tsq&&window.__tsq()};document.head.appendChild(x)}}}
+/* renders the bot check into whichever #tsw is on the page now. The wizard is re-rendered often (and not always through renderPaper),
+   so a widget queued for an element that was replaced must not be rendered there: the queue re-runs tsMount against the live element. */
+function tsMount(id){const el=$(id||'tsw');if(!LIVE||!el||el.dataset.on)return;
+ if(!window.turnstile){window.__tsq=()=>tsMount(id);if(!window.__tsl){window.__tsl=1;const x=document.createElement('script');x.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsready';window.__tsready=()=>{const q=window.__tsq;window.__tsq=null;q&&q()};document.head.appendChild(x)}return}
+ el.dataset.on='1';TS_TOK='';if(TS_ID!==null){try{window.turnstile.remove(TS_ID)}catch(e){}TS_ID=null}
+ try{TS_ID=window.turnstile.render(el,{sitekey:TS_KEY,language:UI==='ur'?'auto':UI,theme:'auto',size:'flexible',callback:t=>{TS_TOK=t},'expired-callback':()=>{TS_TOK=''},'error-callback':()=>{TS_TOK=''}})}catch(e){}}
 
 /* recover a lost CV link by email; the answer is the same whether or not an order exists */
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='recov'&&e.target.open)tsMount('tsw_r')},true);
@@ -1158,6 +1163,7 @@ function renderWiz(){
  wiz.innerHTML=`<div class="stepn">${D.field?L(`الخطوة ${i+1} من ${a.length}`,`Step ${i+1} of ${a.length}`,`مرحلہ ${i+1} از ${a.length}`,`चरण ${i+1} / ${a.length}`):L(`الخطوة ${i+1}`,`Step ${i+1}`,`مرحلہ ${i+1}`,`चरण ${i+1}`)} · ${L(a[i].t,a[i].e)}</div>${views[k]()}
  <div class="err" id="err"></div>${D.name||D.jobs[0].comp?`<button type="button" class="x" id="wipe" style="display:block;margin-top:6px;font-size:14px">${L('امسح بياناتي من هذا الجهاز','Clear my data from this device')}</button>`:''}
  <div class="nav2">${i>0?`<button class="btn sec" id="back">${L('السابق','Back')}</button>`:`<a class="btn sec" href="#">${L('الرئيسية','Home')}</a>`}${k!=='pay'&&!(k==='field'&&!D.field)&&!(k==='title'&&!D.title&&!D.titleO)?`<button class="btn pri" id="next">${k==='lic'&&!D.lics.length?L('تخطي','Skip'):k==='me'?L('التالي: شكل السيرة','Next: CV design','اگلا: سی وی کا ڈیزائن','आगे: CV का डिज़ाइन'):k==='tpl'?L('التالي: الدفع','Next: payment'):L('التالي','Next')}</button>`:''}</div>`;
+ try{tsMount()}catch(e){}
 }
 function renderPaper(){
  try{tsMount()}catch(e){}
