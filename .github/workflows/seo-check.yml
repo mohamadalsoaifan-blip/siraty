@@ -1,0 +1,18 @@
+name: seo-check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in $(curl -s https://yallavo.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//') https://yallavo.com/robots.txt https://yallavo.com/llms.txt https://yallavo.com/sitemap.xml; do
+            echo "CHK $(curl -s -o /tmp/b -w '%{http_code} %{size_download}' "$u") $u robots=$(grep -o '<meta name="robots"[^>]*>' /tmp/b | head -1) canon=$(grep -o '<link rel="canonical" href="[^"]*"' /tmp/b | sed 's/.*href=//')"
+          done
+          echo "CHK404 $(curl -s -o /dev/null -w '%{http_code}' https://yallavo.com/no-such-page-xyz/)"
+          echo "CHKHTTP $(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' http://yallavo.com/)"
+          echo "CHKWWW $(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' https://www.yallavo.com/)"
+          echo "CHKOLD $(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' https://mohamadalsoaifan-blip.github.io/siraty/)"
+          echo "CHKBOT $(curl -s -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o /dev/null -w '%{http_code}' https://yallavo.com/)"
+          echo "CHKGPT $(curl -s -A 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot' -o /dev/null -w '%{http_code}' https://yallavo.com/gulf-job-cv-format/)"
