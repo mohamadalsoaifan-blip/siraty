@@ -16,6 +16,15 @@ SEEDS = {
  ('hi','in'): ['सीवी','रिज्यूम','बायोडाटा'],
  ('en','ph'): ['resume for dubai','cv for uae'],
 }
+import os
+if os.environ.get('ROUND') == '2':
+    occ = ['driver','security guard','nurse','electrician','waiter','cleaner','store keeper','teacher','accountant','civil engineer','mechanical engineer','sales','receptionist','cashier','chef','housekeeping','warehouse','logistics','it support','graphic designer','hr','customer service','pharmacist','admin assistant','barista','technician','plumber','safety officer','fresh graduate','cabin crew']
+    occ_ar = ['محاسب','سائق','ممرض','مهندس','معلم','مبيعات','استقبال','خدمة عملاء','حارس امن','فندق','مطعم','كاشير','سكرتير','مستودع','طباخ','صيدلي','مصمم','مبرمج','خريج','طالب']
+    SEEDS = {('en','ae'): [o + ' cv' for o in occ] + [o + ' resume' for o in occ[:15]],
+             ('en','in'): [o + ' cv for gulf' for o in occ[:15]] + [o + ' cv for dubai' for o in occ[:15]],
+             ('en','ph'): [o + ' resume' for o in occ[:12]],
+             ('ar','ae'): ['سيرة ذاتية ' + o for o in occ_ar],
+             ('ar','sa'): ['سيرة ذاتية ' + o for o in occ_ar[:12]]}
 def get(url):
     r = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
     return urllib.request.urlopen(r, timeout=15).read().decode('utf-8', 'replace')
@@ -25,7 +34,7 @@ for (hl, gl), seeds in SEEDS.items():
         for suffix in ['', ' ']:
             q = s + suffix
             for eng, url in [('google', f'https://suggestqueries.google.com/complete/search?client=firefox&hl={hl}&gl={gl}&q=' + urllib.parse.quote(q)),
-                             ('bing', f'https://api.bing.com/osjson.aspx?market={hl}-{gl.upper()}&query=' + urllib.parse.quote(q))]:
+                             ] + ([] if os.environ.get('ROUND') == '2' else [('bing', f'https://api.bing.com/osjson.aspx?market={hl}-{gl.upper()}&query=' + urllib.parse.quote(q))]):
                 try:
                     data = json.loads(get(url))
                     for sug in data[1]:

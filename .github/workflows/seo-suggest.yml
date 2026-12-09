@@ -1,5 +1,9 @@
 name: seo-suggest
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      round:
+        default: '1'
 permissions:
   contents: read
 jobs:
@@ -8,3 +12,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 .github/seo/suggest.py
+        env:
+          ROUND: ${{ inputs.round }}
