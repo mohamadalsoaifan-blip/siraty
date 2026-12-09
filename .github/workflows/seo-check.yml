@@ -2,7 +2,7 @@ name: seo-check
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 5 * * *'
 permissions:
   contents: read
 jobs:
@@ -20,6 +20,8 @@ jobs:
           echo "CHKOLD $(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' https://mohamadalsoaifan-blip.github.io/siraty/)"
           echo "CHKBOT $(curl -s -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o /dev/null -w '%{http_code}' https://yallavo.com/)"
           echo "CHKGPT $(curl -s -A 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot' -o /dev/null -w '%{http_code}' https://yallavo.com/gulf-job-cv-format/)"
+          for u in $(curl -s https://yallavo.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//'); do curl -s "$u" | grep -o 'href="/[^"#?]*' | sed 's/href="//'; done | sort -u > links.txt
+          for l in $(cat links.txt); do echo "LNK $(curl -s -o /dev/null -w '%{http_code}' "https://yallavo.com$l") $l"; done
           } | tee out.txt
       - name: Fail if anything is wrong
         run: |
@@ -28,4 +30,6 @@ jobs:
           grep -q '^CHK404 404' out.txt
           grep -q '^CHKBOT 200' out.txt
           grep -q '^CHKHTTP 301' out.txt
+          badl=$(grep '^LNK ' out.txt | grep -v '^LNK 200' || true)
+          [ -z "$badl" ] || { echo "Broken internal links:"; echo "$badl"; exit 1; }
           ! grep -q 'noindex' out.txt

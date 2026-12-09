@@ -601,7 +601,8 @@ function need(){
 /* anonymous step counts (no cookies, no identifiers): each step is counted at most once per browser tab */
 /* traffic source: first link with ?src=name (or utm_source) is kept for 30 days on this device only */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search),v=(q.get('src')||[q.get('utm_source'),q.get('utm_campaign')].filter(Boolean).join('-')||'').toLowerCase().replace(/[^a-z0-9_-]+/g,'-').slice(0,24),ok=/^[a-z0-9_-]{1,24}$/.test(v),o=JSON.parse(localStorage.getItem('cvsrc')||'null');if(o&&Date.now()-o.t<30*864e5&&o.s)return o.s;if(ok){localStorage.setItem('cvsrc',JSON.stringify({s:v,t:Date.now()}));return v}}catch(e){}return''})();
-const ev=s=>{if(!LIVE)return;try{const k='ev_'+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(API+'/ev',{method:'POST',body:JSON.stringify({s,l:UI,r:SRC}),keepalive:true}).catch(()=>{})}catch(e){}};
+const BOT=navigator.webdriver||/HeadlessChrome|Lighthouse|bot|crawl|spider/i.test(navigator.userAgent);
+const ev=s=>{if(!LIVE||BOT)return;try{const k='ev_'+s;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');fetch(API+'/ev',{method:'POST',body:JSON.stringify({s,l:UI,r:SRC}),keepalive:true}).catch(()=>{})}catch(e){}};
 function renderWiz(){
  const a=act(),i=idx();if(D.sk!==a[i].k)D.sk=a[i].k;
  ev('start');ev(D.sk);if(D.field&&D.sk!=='field')ev('f:'+D.field);

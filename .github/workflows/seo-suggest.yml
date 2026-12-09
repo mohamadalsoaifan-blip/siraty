@@ -4,6 +4,8 @@ on:
     inputs:
       round:
         default: '1'
+  schedule:
+    - cron: '37 3 * * 3'
 permissions:
   contents: read
 jobs:

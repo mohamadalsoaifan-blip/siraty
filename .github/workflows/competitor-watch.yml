@@ -1,0 +1,19 @@
+name: competitor-watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * 2'
+permissions:
+  contents: read
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/watch/competitors.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: competitors
+          path: competitors.json
+          retention-days: 90
