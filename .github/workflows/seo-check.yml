@@ -1,5 +1,8 @@
 name: seo-check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
 permissions:
   contents: read
 jobs:
@@ -7,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          {
           for u in $(curl -s https://yallavo.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//') https://yallavo.com/robots.txt https://yallavo.com/llms.txt https://yallavo.com/sitemap.xml; do
             echo "CHK $(curl -s -o /tmp/b -w '%{http_code} %{size_download}' "$u") $u robots=$(grep -o '<meta name="robots"[^>]*>' /tmp/b | head -1) canon=$(grep -o '<link rel="canonical" href="[^"]*"' /tmp/b | sed 's/.*href=//')"
           done
@@ -16,3 +20,12 @@ jobs:
           echo "CHKOLD $(curl -s -o /dev/null -w '%{http_code} -> %{redirect_url}' https://mohamadalsoaifan-blip.github.io/siraty/)"
           echo "CHKBOT $(curl -s -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o /dev/null -w '%{http_code}' https://yallavo.com/)"
           echo "CHKGPT $(curl -s -A 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.1; +https://openai.com/gptbot' -o /dev/null -w '%{http_code}' https://yallavo.com/gulf-job-cv-format/)"
+          } | tee out.txt
+      - name: Fail if anything is wrong
+        run: |
+          bad=$(grep '^CHK ' out.txt | grep -v '^CHK 200' || true)
+          [ -z "$bad" ] || { echo "Broken pages:"; echo "$bad"; exit 1; }
+          grep -q '^CHK404 404' out.txt
+          grep -q '^CHKBOT 200' out.txt
+          grep -q '^CHKHTTP 301' out.txt
+          ! grep -q 'noindex' out.txt
