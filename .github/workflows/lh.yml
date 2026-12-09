@@ -1,0 +1,17 @@
+name: lighthouse-check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  lh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lighthouse mobile
+        run: |
+          for u in https://yallavo.com/ https://yallavo.com/en/; do
+            npx -y lighthouse@12 "$u" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=r.json --quiet || true
+            node -e "const r=require('./r.json');const c=r.categories;console.log('URL',r.finalDisplayedUrl);for(const k in c)console.log(k,Math.round(c[k].score*100));for(const k of ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'])console.log(k,r.audits[k].displayValue);for(const [k,a] of Object.entries(r.audits))if(a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=='informative'&&a.scoreDisplayMode!=='notApplicable')console.log('FAIL',k,a.score,a.displayValue||'')"
+          done
