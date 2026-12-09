@@ -16,7 +16,7 @@ jobs:
           curl -sI https://yallavo.com/fonts/inter-latin-400-normal.woff2 | grep -iE "server|cache-control|cf-cache"
       - name: Lighthouse mobile
         run: |
-          for u in https://yallavo.com/ https://yallavo.com/en/; do
+          for u in https://yallavo.com/ https://yallavo.com/ https://yallavo.com/ https://yallavo.com/en/; do
             npx -y lighthouse@12 "$u" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=r.json --quiet || true
             node -e "const r=require('./r.json');const c=r.categories;console.log('URL',r.finalDisplayedUrl);for(const k in c)console.log(k,Math.round(c[k].score*100));for(const k of ['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'])console.log(k,r.audits[k].displayValue);for(const [k,a] of Object.entries(r.audits))if(a.score!==null&&a.score<0.9&&a.scoreDisplayMode!=='informative'&&a.scoreDisplayMode!=='notApplicable'){console.log('FAIL',k,a.score,a.displayValue||'');if(['robots-txt','forced-reflow-insight','max-potential-fid'].includes(k))console.log('  DETAIL',JSON.stringify(a.details||{}).slice(0,900))}"
           done
