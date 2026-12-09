@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" data-only="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-vr2uJHdET5O+ZAmrLTkBlCP49MyIvqV6ijpz/SdmU3A=' 'sha256-dl7/zA//804rRkS5qjbaY5BR2gZscAkZ8eWATYHYXUo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-vr2uJHdET5O+ZAmrLTkBlCP49MyIvqV6ijpz/SdmU3A=' 'sha256-th+hueFB4w37o3x4LdNG4Sc6hNw52VdlFXI2vWuDzWM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://xbeewdfqzcluinegrlqh.supabase.co https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; frame-src https://challenges.cloudflare.com; worker-src 'none'; manifest-src 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var L=["ar","en","ur","hi"],u=(navigator.language||"").slice(0,2),v=L.indexOf(u)>-1?u:"en";try{var s=localStorage.getItem("cvui");if(L.indexOf(s)>-1)v=s}catch(e){}var m=location.pathname.match(/^\/(en|ur|hi)\//);if(m)v=m[1];var h=document.documentElement;h.lang=v;h.dir=(v=="ar"||v=="ur")?"rtl":"ltr"})();</script>
 <meta name="google-site-verification" content="SYatxA_FWHYlFhFu_wv-7zY3L4zKEFMEDLayMcmDvoA">
@@ -913,7 +913,9 @@ ${P.map((p,i)=>`<div class="job"><div class="jh"><span>${L('عنصر','Item','آ
 <div class="row"><div><label class="f" for="p${i}_k">${L('النوع','Type','قسم','प्रकार')}</label><select id="p${i}_k" data-p="${i}" data-pf="k">${selO(PROJK.map(x=>[x[0],L(x[1],x[0],x[2],x[3])]),p.k)}</select></div><div><label class="f" for="p${i}_y">${L('السنة','Year','سال','वर्ष')}</label><select id="p${i}_y" data-p="${i}" data-pf="y"><option value="">${L('اختر','Choose','منتخب کریں','चुनें')}</option>${YEARS.map(y=>`<option${p.y===y?' selected':''}>${y}</option>`).join('')}</select></div></div>
 ${[['n',L('الاسم أو الدور','Name or role','نام یا کردار','नाम या भूमिका'),'Accounts Intern'],['o',L('الجهة','Organization','ادارہ','संस्था'),'Gulf Trading LLC'],['d',L('ماذا فعلت؟ جملة قصيرة','What did you do? One short sentence','آپ نے کیا کیا؟ ایک مختصر جملہ','आपने क्या किया? एक छोटा वाक्य'),'Assisted with bank reconciliations and invoice entry']].map(([f,lab,ph])=>`<div><label class="f" for="p${i}_${f}">${lab}</label><input type="text" id="p${i}_${f}" data-p="${i}" data-pf="${f}" maxlength="${f==='d'?150:70}" class="en" value="${esc(p[f])}" placeholder="${esc(ph)}"></div>`).join('')}</div>`).join('')}
 ${P.length<3?`<button type="button" class="btn sec" id="addproj" style="margin-top:10px;width:100%">${L('+ إضافة تدريب أو مشروع','+ Add training or a project','+ تربیت یا پروجیکٹ شامل کریں','+ प्रशिक्षण या प्रोजेक्ट जोड़ें')}</button>`:''}`}
-function cvModel(){return{name:D.name,title:D.title,contact:contactLine(),pers:persLine(),summary:summary(),noexp:!!D.noexp,
+/* first letter of every word in capitals ("mohamad ali" -> "Mohamad Ali"); the rest is kept as typed, so McDonald or ALI stay as they are */
+const capName=n=>(n||'').replace(/(^|[\s'-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+function cvModel(){return{name:capName(D.name),title:D.title,contact:contactLine(),pers:persLine(),summary:summary(),noexp:!!D.noexp,
  jobs:D.noexp?[]:sortedJobs().map(j=>({t:j.t,d:j.d,c:j.c,tasks:j.tasks})),edu:{left:eduLeft(),gy:D.gy||'',sub:eduSub()},
  proj:projList(),certs:certList(),skills:D.skills.slice(),langs:D.langs.map(l=>l.lv?`${l.l} (${l.lv})`:l.l),tpl:D.tpl,photo:D.photo||'',fname:pdfName(false)}}
 function buildPDF(withPhoto){const J=window.jspdf&&window.jspdf.jsPDF;if(!J||typeof buildPDFfrom!=='function')return null;return buildPDFfrom(cvModel(),withPhoto,J)}
@@ -1180,7 +1182,7 @@ function renderPaper(){
  const certs=[...D.lics.map(l=>`${l.name} (${l.st})`),...(D.certs?[D.certs]:[])];
  const pic=D.withPhoto&&D.photo?`<img class="pic" src="${D.photo}" alt="">`:'';
  paper.className='paper T-'+D.tpl;
- paper.innerHTML=`<div class="lock"><header class="hp" data-go="me" title="${L('اضغط للتعديل','Click to edit')}"><div><h3>${ph(D.name,'Your Name')}</h3><div class="jt">${ph(D.title,'Job Title')}</div><div class="ct">${contact}</div>${pers?`<div class="ct">${pers}</div>`:''}</div>${pic}</header>
+ paper.innerHTML=`<div class="lock"><header class="hp" data-go="me" title="${L('اضغط للتعديل','Click to edit')}"><div><h3>${ph(capName(D.name),'Your Name')}</h3><div class="jt">${ph(D.title,'Job Title')}</div><div class="ct">${contact}</div>${pers?`<div class="ct">${pers}</div>`:''}</div>${pic}</header>
  <section data-go="sum"><h4>Professional Summary</h4><div>${esc(summary())}</div></section>
  ${D.noexp?'':`<section data-go="exp"><h4>Work Experience</h4>${jobs}</section>`}
  <section data-go="edu"><h4>Education</h4><div class="jr"><span>${D.deg?esc(eduLeft()):ph('','Degree')}</span><span>${esc(D.gy)}</span></div><div class="sub">${[D.uni,D.ucountry==='Other'?'':D.ucountry].filter(Boolean).map(esc).join(', ')}${D.att?' · Degree attested':''}</div></section>
