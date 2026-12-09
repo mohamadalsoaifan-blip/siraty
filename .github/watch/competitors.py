@@ -40,3 +40,4 @@ for name, (base, pricing) in SITES.items():
     out['sites'][name] = rec
     print(f"{name}: robots={st} sitemaps={len(maps)} urls={len(urls)} gulf_cv_urls={len(rec['cv_resume_urls'])} prices={rec.get('prices')}")
 json.dump(out, open('competitors.json', 'w'), indent=1)
+print('JSON ' + json.dumps(out))
