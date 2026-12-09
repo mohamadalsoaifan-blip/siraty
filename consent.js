@@ -3,10 +3,10 @@
 (function () {
   var ID = 'G-CF2J8ZCSV2', KEY = 'yv_ga';
   var T = {
-    ar: ['نستخدم Google Analytics لمعرفة الصفحات المفيدة للزوار، بعد موافقتك فقط. لا نستخدمه للإعلانات.', 'موافق', 'لا، شكراً', 'سياسة الخصوصية'],
-    en: ['We use Google Analytics to learn which pages help visitors, only if you agree. We do not use it for ads.', 'Accept', 'No, thanks', 'Privacy policy'],
-    ur: ['ہم آپ کی اجازت سے ہی Google Analytics استعمال کرتے ہیں تاکہ معلوم ہو کون سے صفحات مفید ہیں۔ اشتہارات کے لیے نہیں۔', 'منظور', 'نہیں، شکریہ', 'رازداری کی پالیسی'],
-    hi: ['आपकी अनुमति से ही हम Google Analytics इस्तेमाल करते हैं, ताकि पता चले कौन से पेज उपयोगी हैं। विज्ञापनों के लिए नहीं।', 'स्वीकार', 'नहीं, धन्यवाद', 'गोपनीयता नीति']
+    ar: ['نستخدم Google Analytics بعد موافقتك فقط، ولا نستخدمه للإعلانات.', 'موافق', 'لا', 'سياسة الخصوصية'],
+    en: ['We use Google Analytics only if you agree. Never for ads.', 'Accept', 'No', 'Privacy policy'],
+    ur: ['ہم صرف آپ کی اجازت سے Google Analytics استعمال کرتے ہیں، اشتہارات کے لیے نہیں۔', 'منظور', 'نہیں', 'رازداری کی پالیسی'],
+    hi: ['हम आपकी अनुमति से ही Google Analytics इस्तेमाल करते हैं, विज्ञापनों के लिए नहीं।', 'स्वीकार', 'नहीं', 'गोपनीयता नीति']
   };
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -33,13 +33,13 @@
     function set(x) { try { localStorage.setItem(KEY, x); } catch (e) {} b.remove(); if (x === '1') load(); }
     b.querySelector('.yv-ok').onclick = function () { set('1'); };
     b.querySelector('.yv-no').onclick = function () { set('0'); };
-    var st = b.style; st.position = 'fixed'; st.left = '12px'; st.right = '12px'; st.bottom = '12px'; st.zIndex = '9999';
-    st.background = '#0b3b3c'; st.color = '#fff'; st.borderRadius = '14px'; st.padding = '14px 16px'; st.maxWidth = '560px'; st.margin = '0 auto';
-    st.boxShadow = '0 6px 24px rgba(0,0,0,.25)'; st.border = '1px solid rgba(255,255,255,.4)'; st.font = '15px/1.6 inherit'; st.fontFamily = 'inherit';
-    var p = b.querySelector('p'); p.style.margin = '0 0 10px'; p.style.color = '#fff';
-    var row = b.querySelector('div'); row.style.display = 'flex'; row.style.gap = '10px'; row.style.flexWrap = 'wrap';
+    var st = b.style; st.position = 'fixed'; st.left = '8px'; st.right = '8px'; st.bottom = '8px'; st.zIndex = '9999';
+    st.background = '#0b3b3c'; st.color = '#fff'; st.borderRadius = '14px'; st.padding = '8px 10px'; st.display = 'flex'; st.alignItems = 'center'; st.gap = '10px'; st.maxWidth = '560px'; st.margin = '0 auto';
+    st.boxShadow = '0 6px 24px rgba(0,0,0,.25)'; st.border = '1px solid rgba(255,255,255,.4)'; st.font = '13px/1.45 inherit'; st.fontFamily = 'inherit';
+    var p = b.querySelector('p'); p.style.margin = '0'; p.style.flex = '1'; p.style.color = '#fff';
+    var row = b.querySelector('div'); row.style.display = 'flex'; row.style.gap = '10px'; row.style.flexShrink = '0'; row.style.gap = '6px';
     [b.querySelector('.yv-ok'), b.querySelector('.yv-no')].forEach(function (x, i) {
-      var y = x.style; y.minHeight = '44px'; y.padding = '0 18px'; y.borderRadius = '10px'; y.font = 'inherit'; y.fontWeight = '700'; y.cursor = 'pointer';
+      var y = x.style; y.minHeight = '44px'; y.padding = '0 12px'; y.borderRadius = '10px'; y.font = 'inherit'; y.fontWeight = '700'; y.cursor = 'pointer';
       y.border = i ? '1px solid #fff' : '0'; y.background = i ? 'transparent' : '#fff'; y.color = i ? '#fff' : '#0b3b3c';
     });
     document.body.appendChild(b);
