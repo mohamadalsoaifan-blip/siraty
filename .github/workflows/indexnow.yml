@@ -1,0 +1,19 @@
+name: indexnow
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment", "pages build and deployment"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit sitemap URLs to IndexNow
+        run: |
+          sleep 60
+          URLS=$(curl -s https://yallavo.com/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          BODY=$(python3 -c "import json,sys;print(json.dumps({'host':'yallavo.com','key':'3a5c3dcd10fe864f44fdd7bf4e2e95d6','keyLocation':'https://yallavo.com/3a5c3dcd10fe864f44fdd7bf4e2e95d6.txt','urlList':json.loads(sys.argv[1])}))" "$URLS")
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"

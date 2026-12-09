@@ -1,0 +1,45 @@
+# Yallavo
+
+> Yallavo (yallavo.com) is an independent website for building an English CV that applicant tracking systems (ATS) can read, for job seekers in the UAE and the other Gulf countries. The interface is in Arabic, English, Urdu and Hindi; the CV is always produced in English.
+
+Key facts:
+- Price: USD 10, paid once per CV. No subscription and no account. The full CV is shown before payment.
+- After payment the CV can be edited and downloaded as PDF for 7 days.
+- Templates: 12 single-column designs with real text and standard section headings.
+- Payment is processed by Creem as merchant of record. Yallavo does not see card details.
+- Yallavo does not guarantee a job or compatibility with every ATS.
+- Contact: support@yallavo.com
+
+## Builder
+- [Arabic](https://yallavo.com/) · [English](https://yallavo.com/en/) · [Urdu](https://yallavo.com/ur/) · [Hindi](https://yallavo.com/hi/)
+
+## Guides in English
+- [UAE CV format: what Gulf employers expect to see](https://yallavo.com/uae-cv-format/): A practical guide to the CV format used in the UAE and the Gulf: nationality, visa status, notice period, photo, length and ATS-friendly layout.
+- [CV format for Gulf jobs: UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain](https://yallavo.com/gulf-job-cv-format/): What a CV for Gulf jobs should include: personal details, visa status, notice period, licences and layout, with the differences between the six GCC countries.
+- [Driver CV for Dubai and UAE jobs: what to write, with examples](https://yallavo.com/driver-cv-dubai/): How to write a driver CV for jobs in Dubai and the UAE: licence details, vehicle types, routes, safety record and example lines you can adapt.
+- [Nurse CV for Dubai and the Gulf: put your licence first](https://yallavo.com/nurse-cv-dubai/): How to write a nurse CV for Dubai, Abu Dhabi and the Gulf: licence status (DHA, DOH, MOHAP), DataFlow, unit experience, certificates and example lines.
+
+## Guides in Arabic
+- [كيف تكتب سيرة ذاتية تقرؤها أنظمة ATS في الخليج](https://yallavo.com/ats-cv-guide/): دليل عملي بالعربية لكتابة سيرة ذاتية بالإنجليزية تقرؤها أنظمة فرز المتقدمين ATS في الإمارات والسعودية والخليج.
+- [سيرة ذاتية لمحاسب في الإمارات: ماذا تكتب؟](https://yallavo.com/accountant-cv-uae/): ما الذي يبحث عنه أصحاب العمل في سيرة المحاسب في الإمارات: المسمى، المهام، الأنظمة المحاسبية، ضريبة القيمة المضافة، والشهادات.
+- [شكل السيرة الذاتية في الإمارات والخليج: الصورة، الجنسية، الإقامة](https://yallavo.com/gulf-cv-format/): ما الذي يُكتب عادة في السيرة الذاتية في الإمارات والسعودية ودول الخليج: الصورة، الجنسية، نوع التأشيرة، رخصة القيادة، فترة الإشعار.
+- [سيرة ذاتية لسائق في الإمارات: ماذا تكتب وكيف تبدو](https://yallavo.com/driver-cv-uae/): دليل بالعربية لكتابة سيرة سائق بالإنجليزية في الإمارات والخليج: نوع الرخصة، معرفة الطرق، الخبرة الخليجية، ومثال جاهز.
+- [سيرة ذاتية لممرض أو ممرضة في الإمارات: الترخيص أولاً](https://yallavo.com/nurse-cv-uae/): كيف تكتب سيرة تمريض بالإنجليزية للعمل في الإمارات: ترخيص DHA أو DOH أو MOHAP، التحقق عبر DataFlow، القسم، وشهادات BLS.
+- [سيرة ذاتية لوظيفة مبيعات في الإمارات: الأرقام تبيعك](https://yallavo.com/sales-cv-uae/): كيف تكتب سيرة مبيعات بالإنجليزية في الإمارات والخليج: الأهداف المحققة، عدد العملاء، المنتجات، الرخصة واللغات.
+- [السيرة الذاتية للعمل في السعودية: الإقامة والمهنة والتصديق](https://yallavo.com/saudi-cv-format/): ما يبحث عنه أصحاب العمل في السعودية في سيرة الوافد: حالة الإقامة وقابلية نقلها، مطابقة المهنة، تصديق الشهادات، وأرقام الإنجازات.
+- [السيرة الذاتية للعمل في قطر: الإقامة وفترة الإشعار والتراخيص](https://yallavo.com/qatar-cv-format/): كيف تكتب سيرة إنجليزية للعمل في قطر: البطاقة الشخصية القطرية، تغيير العمل بدون شهادة عدم ممانعة، فترة الإشعار، والتراخيص المهنية.
+- [السيرة الذاتية للعمل في الكويت: نوع الإقامة وإمكانية التحويل والشهادات](https://yallavo.com/kuwait-cv-format/): ما يهم صاحب العمل في الكويت في سيرة الوافد: نوع الإقامة (مادة 18 وغيرها)، إمكانية التحويل، الشهادات المعتمدة، والخبرة الخليجية بأرقام.
+- [السيرة الذاتية للعمل في عُمان: التعمين وانتهاء العقد والخبرة](https://yallavo.com/oman-cv-format/): كيف تكتب سيرة إنجليزية للعمل في سلطنة عُمان: المهن المقصورة على العُمانيين، تغيير العمل بعد انتهاء العقد، وطريقة كتابة الخبرة.
+- [السيرة الذاتية للعمل في البحرين: تصريح العمل والانتقال بين أصحاب العمل](https://yallavo.com/bahrain-cv-format/): كيف تكتب سيرة إنجليزية للعمل في البحرين: تصريح العمل من هيئة تنظيم سوق العمل، الانتقال بعد سنة، وفترة الإشعار والخبرة.
+- [سيرة ذاتية لموظف خدمة العملاء في الإمارات والخليج](https://yallavo.com/customer-service-cv-uae/): كيف تكتب سيرة موظف خدمة العملاء أو الكول سنتر: القطاع، عدد المكالمات، اللغات، الأنظمة التي استخدمتها، ونتائج قابلة للقياس.
+- [سيرة ذاتية لموظف الموارد البشرية في الإمارات والخليج](https://yallavo.com/hr-cv-uae/): كيف تكتب سيرة موظف موارد بشرية للخليج: التأشيرات وتصاريح العمل، الرواتب ونظام حماية الأجور، التوظيف، والأرقام التي تُظهر حجم عملك.
+- [سيرة ذاتية لمحاسب في السعودية: اعتماد الهيئة والزكاة والضريبة](https://yallavo.com/accountant-cv-saudi/): كيف تكتب سيرة محاسب بالإنجليزية للعمل في السعودية: الاعتماد المهني من الهيئة السعودية للمراجعين والمحاسبين، والزكاة وضريبة القيمة المضافة، والأنظمة.
+- [سيرة ذاتية لمهندس في السعودية: الاعتماد المهني وسنوات الخبرة](https://yallavo.com/engineer-cv-saudi/): كيف تكتب سيرة مهندس بالإنجليزية للسعودية: الاعتماد المهني من الهيئة السعودية للمهندسين، وسنوات الخبرة، والمشاريع والبرامج الهندسية.
+- [سيرة ذاتية لممرض أو ممرضة في السعودية: التصنيف المهني ومنصة ممارس بلس](https://yallavo.com/nurse-cv-saudi/): كيف تكتب سيرة تمريض بالإنجليزية للسعودية: التصنيف والتسجيل المهني من الهيئة السعودية للتخصصات الصحية، والتحقق من الشهادات، والخبرة السريرية.
+- [سيرة ذاتية للعاملين في القطاع الصحي في قطر: الترخيص والاختبار](https://yallavo.com/healthcare-cv-qatar/): كيف تكتب سيرة ممرض أو صيدلي أو فني صحي بالإنجليزية للعمل في قطر: ترخيص إدارة الكوادر الصحية، واختبار Prometric، والتحقق من الشهادات.
+- [سيرة ذاتية لخريج جديد بلا خبرة: ماذا تكتب بالإنجليزية؟](https://yallavo.com/fresh-graduate-cv/): كيف يكتب الخريج الجديد سيرة ذاتية بالإنجليزية بلا خبرة عمل: المشاريع والتدريب والتطوع والمهارات، مع أمثلة جاهزة لسوق الإمارات والخليج.
+- [كيف تكتب سيرتك الذاتية بالإنجليزية حتى لو كانت إنجليزيتك ضعيفة](https://yallavo.com/how-to-write-cv-in-english/): طريقة عملية لكتابة سيرة ذاتية بالإنجليزية الصحيحة دون ترجمة حرفية: الأفعال المناسبة، والمسميات، والتواريخ، وأخطاء الترجمة الشائعة.
+
+## Guides in Urdu and Hindi
+- [یو اے ای میں نوکری کے لیے انگریزی سی وی کیسے بنائیں](https://yallavo.com/uae-cv-urdu/): اردو میں آسان رہنمائی: متحدہ عرب امارات اور خلیج کی نوکری کے لیے انگریزی سی وی میں کیا لکھیں، ویزا، ڈرائیونگ لائسنس اور ATS۔
+- [UAE में नौकरी के लिए अंग्रेज़ी CV कैसे बनाएं](https://yallavo.com/uae-cv-hindi/): हिंदी में आसान गाइड: UAE और खाड़ी देशों की नौकरी के लिए अंग्रेज़ी CV में क्या लिखें, वीज़ा, ड्राइविंग लाइसेंस और ATS।
