@@ -32,7 +32,7 @@ for name, (base, pricing) in SITES.items():
         else:
             urls.update(locs)
     rec = {'robots': st, 'sitemaps': maps, 'urls': len(urls),
-           'cv_resume_urls': sorted(u for u in urls if re.search(r'(cv|resume)', u, re.I) and re.search(r'(uae|dubai|saudi|qatar|gulf|kuwait|oman|bahrain|arab|middle-east)', u, re.I))[:60]}
+           'cv_resume_urls': sorted(u for u in urls if re.search(r'(cv|resume)', u, re.I) and re.search(r'(?<![a-z])(uae|dubai|abu-dhabi|saudi|riyadh|jeddah|qatar|doha|gulf|gcc|kuwait|oman|bahrain|middle-east)(?![a-z])', u.lower()))[:60]}
     if pricing:
         ps, ph = get(pricing, 1_500_000)
         rec['pricing_status'] = ps
