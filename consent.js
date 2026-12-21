@@ -30,7 +30,7 @@
     b.innerHTML = '<p></p><div><button type="button" class="yv-ok"></button><button type="button" class="yv-no"></button></div>';
     b.querySelector('p').textContent = t[0];
     b.querySelector('.yv-ok').textContent = t[1]; b.querySelector('.yv-no').textContent = t[2];
-    function set(x) { try { localStorage.setItem(KEY, x); } catch (e) {} b.remove(); document.body.style.paddingBottom = ''; if (x === '1') load(); }
+    function set(x) { try { localStorage.setItem(KEY, x); } catch (e) {} b.remove(); document.body.style.paddingBottom = ''; document.documentElement.style.removeProperty('--cbh'); if (x === '1') load(); }
     b.querySelector('.yv-ok').onclick = function () { set('1'); };
     b.querySelector('.yv-no').onclick = function () { set('0'); };
     var st = b.style; st.position = 'fixed'; st.left = '8px'; st.right = '8px'; st.bottom = '8px'; st.zIndex = '9999';
@@ -44,7 +44,7 @@
     });
     document.body.appendChild(b);
     /* keep the page's last buttons reachable above the bar */
-    document.body.style.paddingBottom = (b.offsetHeight + 16) + 'px';
+    document.body.style.paddingBottom = (b.offsetHeight + 16) + 'px'; document.documentElement.style.setProperty('--cbh', (b.offsetHeight + 16) + 'px');
   }
   if (document.body) banner(); else document.addEventListener('DOMContentLoaded', banner);
 })();
