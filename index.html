@@ -527,6 +527,23 @@ select.need{border-color:var(--acc);box-shadow:0 0 0 2px rgba(232,87,58,.25)}
 .T-gold h4{display:flex;align-items:center;gap:12px;border:0;font-family:"Source Serif 4",Georgia,serif;font-size:14.5px}.T-gold h4::before,.T-gold h4::after{content:"";flex:1;border-top:1px solid #967028}.T-gold li::marker{color:#967028}
 .T-coral h3,.T-coral .jt,.T-coral h4{color:#be4228}.T-coral h4{border-bottom:1px solid #dee2e6;padding-left:16px;position:relative}.T-coral h4::before{content:"";position:absolute;left:0;top:3px;width:9px;height:9px;border-radius:50%;background:#be4228}.T-coral li::marker{color:#be4228}
 .T-line{border-left:14px solid #0b5d63}.T-line h3,.T-line .jt,.T-line h4{color:#0b5d63}.T-line h4{border-bottom:1.2px solid #0b5d63}.T-line li::marker{color:#0b5d63}
+.th-royal .b{display:block;background:#4a142e;border-bottom:3px solid #c49a54}.th-royal .n{background:#fff}.th-royal .t{background:#e2be7c}.th-royal .s{background:#7a2034}
+.th-midnight .b{display:block;background:#111827;border-bottom:3px solid #0e7490}.th-midnight .n{background:#fff}.th-midnight .t{background:#7dc8e6}.th-midnight .s{background:#0e7490;width:20%;height:3px}
+.th-sapphire{border-left:6px solid #1e40af}.th-sapphire .n,.th-sapphire .t,.th-sapphire .s{background:#1e40af}
+.th-diplomat .n{background:#222}.th-diplomat .t{background:#182a4a;margin-bottom:9px;box-shadow:0 5px 0 -1px #182a4a}.th-diplomat .s{background:#182a4a;width:20%;height:3px}
+.th-sage .b{display:block;background:#dfe9dd}.th-sage .n{background:#2f483a}.th-sage .t{background:#4a6e56}.th-sage .s{background:#4a6e56;width:20%;height:3px}
+.th-amber{border-top:5px solid #b45309}.th-amber .n,.th-amber .t,.th-amber .s{background:#b45309}
+.T-royal header{background:#4a142e;margin:-56px -60px 14px;padding:40px 60px 26px;border-bottom:5px solid #c49a54}.T-royal h3{color:#fff}.T-royal .jt{color:#e2be7c}.T-royal .ct{color:#eedee6}.T-royal header .ph{color:#b9a0ac}
+.T-midnight header{background:#111827;margin:-56px -60px 14px;padding:40px 60px 26px;border-bottom:5px solid #0e7490}.T-midnight h3{color:#fff}.T-midnight .jt{color:#7dc8e6}.T-midnight .ct{color:#cbd5e1}.T-midnight header .ph{color:#8a94a6}
+.T-sage header{background:#ecf2eb;margin:-56px -60px 14px;padding:40px 60px 26px}.T-sage h3{color:#2f483a}.T-sage .jt{color:#4a6e56}.T-sage .ct{color:#5a6860}
+.T-sapphire{border-left:14px solid #1e40af}.T-sapphire h3,.T-sapphire .jt{color:#1e40af}
+.T-amber{border-top:9px solid #b45309}.T-amber h3,.T-amber .jt{color:#b45309}
+.T-diplomat{font-family:"Source Serif 4",Georgia,serif;font-size:14.5px}.T-diplomat .ct,.T-diplomat .jr span+span{font-family:Inter,Arial,sans-serif}.T-diplomat header{border-bottom:4px double #182a4a;padding-bottom:12px}.T-diplomat h3{font-family:"Source Serif 4",Georgia,serif;font-size:34px;font-weight:600}.T-diplomat .jt{color:#182a4a}.T-diplomat .sub{font-style:italic}
+.T-royal h4,.T-sapphire h4,.T-amber h4{border:0;display:flex;align-items:center;gap:10px}.T-royal h4::after,.T-sapphire h4::after,.T-amber h4::after{content:"";flex:1;border-top:1px solid #d2d6dc}
+.T-royal h4{color:#7a2034}.T-sapphire h4{color:#1e40af}.T-amber h4{color:#b45309}
+.T-midnight h4,.T-sage h4,.T-diplomat h4{border:0;letter-spacing:.05em;font-size:12px;position:relative;padding-bottom:8px;font-family:Inter,Arial,sans-serif}.T-midnight h4::after,.T-sage h4::after,.T-diplomat h4::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:3px}
+.T-midnight h4{color:#0e7490}.T-midnight h4::after{background:#0e7490}.T-sage h4{color:#4a6e56}.T-sage h4::after{background:#4a6e56}.T-diplomat h4{color:#182a4a}.T-diplomat h4::after{background:#182a4a}
+.T-royal li::marker{color:#7a2034}.T-midnight li::marker{color:#0e7490}.T-sapphire li::marker{color:#1e40af}.T-diplomat li::marker{color:#182a4a}.T-sage li::marker{color:#4a6e56}.T-amber li::marker{color:#b45309}
 .lock{user-select:none}.lock>header,.lock>section>*:not(h4){filter:blur(4px)}
 .paid .lock,.paid .lock *{filter:none!important}
 .mark{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;font-family:"IBM Plex Sans Arabic",sans-serif;background:linear-gradient(to bottom,rgba(255,255,255,0) 32%,rgba(255,255,255,.96) 43%,rgba(255,255,255,.96) 57%,rgba(255,255,255,0) 68%);pointer-events:none}
@@ -562,7 +579,7 @@ select.need{border-color:var(--acc);box-shadow:0 0 0 2px rgba(232,87,58,.25)}
 <div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="infot"><div class="mbox" style="width:min(640px,100%);max-height:85vh;overflow:auto">
 <h2 id="infot"></h2><div id="infob" style="font-size:15px"></div>
 <div class="nav2"><span></span><button class="btn sec" id="infoclose"><span class="i-ar">إغلاق</span><span class="i-en">Close</span><span class="i-ur">بند کریں</span><span class="i-hi">बंद करें</span></button></div></div></div>
-<script src="/app.f1296b83e7.js" defer></script>
+<script src="/app.d86f43a8c2.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
