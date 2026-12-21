@@ -184,7 +184,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}a{color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 html[lang=ar] .i-en,html[lang=ar] .i-ur,html[lang=ar] .i-hi,html[lang=en] .i-ar,html[lang=en] .i-ur,html[lang=en] .i-hi,html[lang=ur] .i-ar,html[lang=ur] .i-en,html[lang=ur] .i-hi,html[lang=hi] .i-ar,html[lang=hi] .i-en,html[lang=hi] .i-ur{display:none}
 html[lang=ur] body{font-family:"Noto Nastaliq Urdu","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:2}
-html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.75}
+html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{line-height:1.75}html[lang=ur] .hero h1{line-height:2.4}@media(max-width:400px){html[lang=ur] .hero h1{font-size:23px}html[lang=ur] .hero p{font-size:14.5px;line-height:1.9}}
 html[lang=ur] .chip,html[lang=ur] .btn{line-height:1.9}
 html[lang=hi] body{font-family:"Noto Sans Devanagari","IBM Plex Sans Arabic",sans-serif}
 .langsel{width:auto!important;flex:none;min-height:42px;padding:6px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font-weight:700;cursor:pointer}
@@ -217,7 +217,7 @@ h2.sh{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;text-wra
 .hero{background:var(--deep);color:#fff;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:48px 0}
 .hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:0 0 16px;text-wrap:balance}
-.hero p{font-size:18px;opacity:.85;margin:0 0 26px;max-width:52ch}
+.hero p{font-size:18px;opacity:.85;margin:0 0 26px;max-width:52ch}@media(max-width:400px){.hero h1{font-size:29px;margin-bottom:12px}.hero p{font-size:16px;margin-bottom:18px}}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px;opacity:.9;padding:0;list-style:none}
 .ticks li::before{content:"✓";color:#7fd6cf;margin-inline-end:6px;font-weight:700}
 .reassure{margin:12px 0 0;font-size:14px;opacity:.85}
@@ -488,7 +488,7 @@ input.en{direction:ltr;text-align:left}
 .cardbox{border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;background:var(--bg2)}
 .cardbox input{background:var(--card)}
 .cbh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.brands{display:flex;gap:6px}.brands i{font:700 12px/1 Inter,sans-serif;font-style:normal;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);direction:ltr}
+.brands{display:flex;gap:6px}.brands i{font:700 12px/1 Inter,sans-serif;font-style:normal;padding:6px 8px;border-radius:6px;background:var(--card);border:1px solid var(--line);direction:ltr}.brands{flex-wrap:wrap}.brands i{white-space:nowrap}
 select.big{min-height:54px;font-size:17px;font-weight:500}
 .dlbox{margin-top:14px}
 select.need{border-color:var(--acc);box-shadow:0 0 0 2px rgba(232,87,58,.25)}
@@ -562,7 +562,7 @@ select.need{border-color:var(--acc);box-shadow:0 0 0 2px rgba(232,87,58,.25)}
 <div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="infot"><div class="mbox" style="width:min(640px,100%);max-height:85vh;overflow:auto">
 <h2 id="infot"></h2><div id="infob" style="font-size:15px"></div>
 <div class="nav2"><span></span><button class="btn sec" id="infoclose"><span class="i-ar">إغلاق</span><span class="i-en">Close</span><span class="i-ur">بند کریں</span><span class="i-hi">बंद करें</span></button></div></div></div>
-<script src="/app.bc3d2f3517.js" defer></script>
+<script src="/app.8f66d657a4.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>
